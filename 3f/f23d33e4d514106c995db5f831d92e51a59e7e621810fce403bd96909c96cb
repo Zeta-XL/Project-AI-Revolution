@@ -1,0 +1,386 @@
+CHECKLIST.md
+  h_dc18810fc2cb16 13,28
+README.md
+  h_dc18810fc2cb16 18,60-61,90
+docs/00-plan.md
+  h_dc18810fc2cb16 172,218,221
+docs/01-taxonomy.md
+  h_dc18810fc2cb16 85
+docs/02-entry-schema.md
+  h_dc18810fc2cb16 179-180
+industries/agriculture/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/agriculture/README.md
+  h_dc18810fc2cb16 1-27
+industries/agriculture/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/agriculture/agri-food-supply-chain/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/agriculture/agri-food-supply-chain/README.md
+  h_dc18810fc2cb16 1-27
+industries/agriculture/agri-food-supply-chain/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/agriculture/crop-production/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/agriculture/crop-production/README.md
+  h_dc18810fc2cb16 1-27
+industries/agriculture/crop-production/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/agriculture/farm-machinery/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/agriculture/farm-machinery/README.md
+  h_dc18810fc2cb16 1-27
+industries/agriculture/farm-machinery/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/agriculture/livestock-aquaculture/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/agriculture/livestock-aquaculture/README.md
+  h_dc18810fc2cb16 1-27
+industries/agriculture/livestock-aquaculture/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/construction-real-estate/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/construction-real-estate/README.md
+  h_dc18810fc2cb16 1-27
+industries/construction-real-estate/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/construction-real-estate/architecture-design/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/construction-real-estate/architecture-design/README.md
+  h_dc18810fc2cb16 1-27
+industries/construction-real-estate/architecture-design/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/construction-real-estate/construction-engineering/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/construction-real-estate/construction-engineering/README.md
+  h_dc18810fc2cb16 1-27
+industries/construction-real-estate/construction-engineering/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/construction-real-estate/property-management/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/construction-real-estate/property-management/README.md
+  h_dc18810fc2cb16 1-27
+industries/construction-real-estate/property-management/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/construction-real-estate/real-estate/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/construction-real-estate/real-estate/README.md
+  h_dc18810fc2cb16 1-27
+industries/construction-real-estate/real-estate/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/education/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/education/README.md
+  h_dc18810fc2cb16 1-27
+industries/education/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/education/assessment-tutoring/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/education/assessment-tutoring/README.md
+  h_dc18810fc2cb16 1-27
+industries/education/assessment-tutoring/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/education/higher-education/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/education/higher-education/README.md
+  h_dc18810fc2cb16 1-27
+industries/education/higher-education/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/education/k12-basic/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/education/k12-basic/README.md
+  h_dc18810fc2cb16 1-27
+industries/education/k12-basic/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/education/vocational-training/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/education/vocational-training/README.md
+  h_dc18810fc2cb16 1-27
+industries/education/vocational-training/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/energy/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/energy/README.md
+  h_dc18810fc2cb16 1-27
+industries/energy/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/energy/energy-storage/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/energy/energy-storage/README.md
+  h_dc18810fc2cb16 1-27
+industries/energy/energy-storage/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/energy/grid-utilities/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/energy/grid-utilities/README.md
+  h_dc18810fc2cb16 1-27
+industries/energy/grid-utilities/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/energy/oil-gas/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/energy/oil-gas/README.md
+  h_dc18810fc2cb16 1-27
+industries/energy/oil-gas/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/energy/power-generation/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/energy/power-generation/README.md
+  h_dc18810fc2cb16 1-27
+industries/energy/power-generation/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/finance-insurance/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/finance-insurance/README.md
+  h_dc18810fc2cb16 1-27
+industries/finance-insurance/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/finance-insurance/asset-management/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/finance-insurance/asset-management/README.md
+  h_dc18810fc2cb16 1-27
+industries/finance-insurance/asset-management/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/finance-insurance/banking-lending/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/finance-insurance/banking-lending/README.md
+  h_dc18810fc2cb16 1-27
+industries/finance-insurance/banking-lending/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/finance-insurance/insurance/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/finance-insurance/insurance/README.md
+  h_dc18810fc2cb16 1-27
+industries/finance-insurance/insurance/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/finance-insurance/risk-compliance/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/finance-insurance/risk-compliance/README.md
+  h_dc18810fc2cb16 1-27
+industries/finance-insurance/risk-compliance/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/healthcare-pharma/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/healthcare-pharma/README.md
+  h_dc18810fc2cb16 1-27
+industries/healthcare-pharma/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/healthcare-pharma/clinical-care/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/healthcare-pharma/clinical-care/README.md
+  h_dc18810fc2cb16 1-27
+industries/healthcare-pharma/clinical-care/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/healthcare-pharma/diagnostics/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/healthcare-pharma/diagnostics/README.md
+  h_dc18810fc2cb16 1-27
+industries/healthcare-pharma/diagnostics/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/healthcare-pharma/drug-discovery/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/healthcare-pharma/drug-discovery/README.md
+  h_dc18810fc2cb16 1-27
+industries/healthcare-pharma/drug-discovery/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/healthcare-pharma/health-operations/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/healthcare-pharma/health-operations/README.md
+  h_dc18810fc2cb16 1-27
+industries/healthcare-pharma/health-operations/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/legal-compliance/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/legal-compliance/README.md
+  h_dc18810fc2cb16 1-27
+industries/legal-compliance/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/legal-compliance/compliance/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/legal-compliance/compliance/README.md
+  h_dc18810fc2cb16 1-27
+industries/legal-compliance/compliance/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/legal-compliance/dispute-resolution/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/legal-compliance/dispute-resolution/README.md
+  h_dc18810fc2cb16 1-27
+industries/legal-compliance/dispute-resolution/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/legal-compliance/intellectual-property/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/legal-compliance/intellectual-property/README.md
+  h_dc18810fc2cb16 1-27
+industries/legal-compliance/intellectual-property/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/legal-compliance/legal-services/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/legal-compliance/legal-services/README.md
+  h_dc18810fc2cb16 1-27
+industries/legal-compliance/legal-services/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/manufacturing/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/manufacturing/README.md
+  h_dc18810fc2cb16 1-27
+industries/manufacturing/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/manufacturing/industrial-maintenance/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/manufacturing/industrial-maintenance/README.md
+  h_dc18810fc2cb16 1-27
+industries/manufacturing/industrial-maintenance/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/manufacturing/production-operations/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/manufacturing/production-operations/README.md
+  h_dc18810fc2cb16 1-27
+industries/manufacturing/production-operations/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/manufacturing/quality-inspection/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/manufacturing/quality-inspection/README.md
+  h_dc18810fc2cb16 1-27
+industries/manufacturing/quality-inspection/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/manufacturing/supply-chain/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/manufacturing/supply-chain/README.md
+  h_dc18810fc2cb16 1-27
+industries/manufacturing/supply-chain/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/media-entertainment/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/media-entertainment/README.md
+  h_dc18810fc2cb16 1-27
+industries/media-entertainment/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/media-entertainment/advertising-marketing/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/media-entertainment/advertising-marketing/README.md
+  h_dc18810fc2cb16 1-27
+industries/media-entertainment/advertising-marketing/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/media-entertainment/audio-visual/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/media-entertainment/audio-visual/README.md
+  h_dc18810fc2cb16 1-27
+industries/media-entertainment/audio-visual/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/media-entertainment/gaming/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/media-entertainment/gaming/README.md
+  h_dc18810fc2cb16 1-27
+industries/media-entertainment/gaming/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/media-entertainment/news-publishing/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/media-entertainment/news-publishing/README.md
+  h_dc18810fc2cb16 1-27
+industries/media-entertainment/news-publishing/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/retail-ecommerce/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/retail-ecommerce/README.md
+  h_dc18810fc2cb16 1-27
+industries/retail-ecommerce/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/retail-ecommerce/consumer-brands/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/retail-ecommerce/consumer-brands/README.md
+  h_dc18810fc2cb16 1-27
+industries/retail-ecommerce/consumer-brands/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/retail-ecommerce/ecommerce-platforms/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/retail-ecommerce/ecommerce-platforms/README.md
+  h_dc18810fc2cb16 1-27
+industries/retail-ecommerce/ecommerce-platforms/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/retail-ecommerce/physical-retail/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/retail-ecommerce/physical-retail/README.md
+  h_dc18810fc2cb16 1-27
+industries/retail-ecommerce/physical-retail/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/retail-ecommerce/retail-fulfillment/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/retail-ecommerce/retail-fulfillment/README.md
+  h_dc18810fc2cb16 1-27
+industries/retail-ecommerce/retail-fulfillment/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/software-it-services/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/software-it-services/README.md
+  h_dc18810fc2cb16 1-27
+industries/software-it-services/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/software-it-services/cloud-infrastructure/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/software-it-services/cloud-infrastructure/README.md
+  h_dc18810fc2cb16 1-27
+industries/software-it-services/cloud-infrastructure/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/software-it-services/cybersecurity/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/software-it-services/cybersecurity/README.md
+  h_dc18810fc2cb16 1-27
+industries/software-it-services/cybersecurity/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/software-it-services/it-services/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/software-it-services/it-services/README.md
+  h_dc18810fc2cb16 1-27
+industries/software-it-services/it-services/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/software-it-services/software-development/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/software-it-services/software-development/README.md
+  h_dc18810fc2cb16 1-27
+industries/software-it-services/software-development/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/transportation-logistics/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/transportation-logistics/README.md
+  h_dc18810fc2cb16 1-27
+industries/transportation-logistics/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/transportation-logistics/aviation/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/transportation-logistics/aviation/README.md
+  h_dc18810fc2cb16 1-27
+industries/transportation-logistics/aviation/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/transportation-logistics/logistics-warehousing/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/transportation-logistics/logistics-warehousing/README.md
+  h_dc18810fc2cb16 1-27
+industries/transportation-logistics/logistics-warehousing/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/transportation-logistics/rail-transit/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/transportation-logistics/rail-transit/README.md
+  h_dc18810fc2cb16 1-27
+industries/transportation-logistics/rail-transit/_meta.yaml
+  h_dc18810fc2cb16 1-7
+industries/transportation-logistics/road-freight/README.en.md
+  h_dc18810fc2cb16 1-27
+industries/transportation-logistics/road-freight/README.md
+  h_dc18810fc2cb16 1-27
+industries/transportation-logistics/road-freight/_meta.yaml
+  h_dc18810fc2cb16 1-7
+scripts/new_industry.py
+  h_dc18810fc2cb16 195-271,281-288,300-328
+tests/test_scripts.py
+  h_dc18810fc2cb16 112-167
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3ff23d33e4d514106c995db5f831d92e51a59e7e621810fce403bd96909c96cb",
+  "prompts": {},
+  "humans": {
+    "h_dc18810fc2cb16": {
+      "author": "Zeta-XL <fengzhixinlei@Foxmail.com>"
+    }
+  }
+}
