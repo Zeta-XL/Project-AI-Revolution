@@ -1,0 +1,14 @@
+.github/workflows/ci.yml
+  h_dc18810fc2cb16 19-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e6dc68801ac184b8a776062181632280291260ddc72f21562e9f0061985f56b5",
+  "prompts": {},
+  "humans": {
+    "h_dc18810fc2cb16": {
+      "author": "Zeta-XL <fengzhixinlei@Foxmail.com>"
+    }
+  }
+}
