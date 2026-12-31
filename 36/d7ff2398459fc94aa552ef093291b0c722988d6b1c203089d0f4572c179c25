@@ -1,0 +1,26 @@
+AGENTS.md
+  h_1a2b5c4d997f9a 1-59
+CHECKLIST.md
+  h_1a2b5c4d997f9a 1-87
+LICENSE
+  h_1a2b5c4d997f9a 1-119
+README.md
+  h_1a2b5c4d997f9a 2-90
+docs/00-plan.md
+  h_1a2b5c4d997f9a 1-248
+docs/06-sources.md
+  h_1a2b5c4d997f9a 1-222
+docs/07-revolution-criteria.md
+  h_1a2b5c4d997f9a 1-205
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "36d7ff2398459fc94aa552ef093291b0c722988d6b1c203089d0f4572c179c25",
+  "prompts": {},
+  "humans": {
+    "h_1a2b5c4d997f9a": {
+      "author": "zhaoxinlei <zhaoxinlei@meatimes.com>"
+    }
+  }
+}
