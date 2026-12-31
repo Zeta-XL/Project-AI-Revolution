@@ -5,3 +5,4 @@ __pycache__/
 site/
 .site-src/
 .site-mkdocs-*.yml
+tmp/
