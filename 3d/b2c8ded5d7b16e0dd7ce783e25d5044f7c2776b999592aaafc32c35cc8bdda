@@ -1,0 +1,24 @@
+AGENTS.md
+  h_1a2b5c4d997f9a 14
+CHECKLIST.md
+  h_1a2b5c4d997f9a 8
+README.md
+  h_1a2b5c4d997f9a 61
+data/taxonomy.yaml
+  h_1a2b5c4d997f9a 1-112
+docs/00-plan.md
+  h_1a2b5c4d997f9a 88,90,96,100
+docs/01-taxonomy.md
+  h_1a2b5c4d997f9a 1-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3db2c8ded5d7b16e0dd7ce783e25d5044f7c2776b999592aaafc32c35cc8bdda",
+  "prompts": {},
+  "humans": {
+    "h_1a2b5c4d997f9a": {
+      "author": "zhaoxinlei <zhaoxinlei@meatimes.com>"
+    }
+  }
+}
