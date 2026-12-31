@@ -27,6 +27,7 @@ from common import (
     TAXONOMY_STATUSES,
     TRANSLATION_STATUSES,
     TRANSLATIONS,
+    VALENCES,
     find_industry,
     find_subindustry,
     find_placeholders,
@@ -59,6 +60,7 @@ REQUIRED_SECTIONS = {
 PAIR_FREE_TEXT_FIELDS = (
     "counterevidence",
     "distribution_impact",
+    "negative_impacts",
     "evidence_notes",
 )
 
@@ -448,6 +450,8 @@ class Validator:
             bad(f"scope 非法：{meta.get('scope')!r}")
         if meta.get("attribution") not in ATTRIBUTIONS:
             bad(f"attribution 非法：{meta.get('attribution')!r}")
+        if meta.get("valence") not in VALENCES:
+            bad(f"valence 非法：{meta.get('valence')!r}")
 
         dims = meta.get("revolution_dims")
         if not isinstance(dims, list):
@@ -496,7 +500,12 @@ class Validator:
                     if not isinstance(item, dict) or item.get("status") != "supported":
                         bad(f"stage=revolution 时硬门槛 {gate} 必须为 supported")
 
-        for field in ("counterevidence", "distribution_impact", "evidence_notes"):
+        for field in (
+            "counterevidence",
+            "distribution_impact",
+            "negative_impacts",
+            "evidence_notes",
+        ):
             if not is_nonempty_str(meta.get(field)):
                 bad(f"{field} 必须是非空字符串")
 

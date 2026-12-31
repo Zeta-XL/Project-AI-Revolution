@@ -18,6 +18,7 @@ from common import (
     SCOPES,
     SOURCE_TYPES,
     STAGES,
+    VALENCES,
     find_industry,
     find_placeholders,
     find_subindustry,
@@ -57,6 +58,7 @@ def _render(
     text = _replace_line(text, "stage", args.stage)
     text = _replace_line(text, "scope", args.scope)
     text = _replace_line(text, "attribution", args.attribution)
+    text = _replace_line(text, "valence", args.valence)
     text = _replace_tags(text, tags)
     return text
 
@@ -81,6 +83,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--stage", choices=STAGES, default="signal")
     parser.add_argument("--scope", choices=SCOPES, default="subsector")
     parser.add_argument("--attribution", choices=ATTRIBUTIONS, default="unclear")
+    parser.add_argument("--valence", choices=VALENCES, default="unclear")
     parser.add_argument("--source-title", default=None)
     parser.add_argument("--source-publisher", default=None)
     parser.add_argument("--source-type", choices=SOURCE_TYPES, default=None)

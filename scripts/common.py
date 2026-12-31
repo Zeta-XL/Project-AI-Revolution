@@ -39,6 +39,7 @@ CONFIDENCES = ("high", "medium", "low")
 STAGES = ("signal", "trend", "revolution")
 SCOPES = ("subsector", "industry", "cross_industry")
 ATTRIBUTIONS = ("AI-induced", "AI-enabled/accelerated", "unclear")
+VALENCES = ("positive", "negative", "mixed", "unclear", "contested")
 REVOLUTION_DIMS = (
     "value_creation",
     "labor_division",
@@ -77,10 +78,12 @@ ENTRY_REQUIRED_FIELDS = (
     "stage",
     "scope",
     "attribution",
+    "valence",
     "revolution_dims",
     "evidence_checklist",
     "counterevidence",
     "distribution_impact",
+    "negative_impacts",
     "evidence_notes",
     "tags",
     "summary",
@@ -102,10 +105,12 @@ PAIR_METADATA_FIELDS = (
     "stage",
     "scope",
     "attribution",
+    "valence",
     "revolution_dims",
     "evidence_checklist",
     "counterevidence",
     "distribution_impact",
+    "negative_impacts",
     "evidence_notes",
     "tags",
     "sources",

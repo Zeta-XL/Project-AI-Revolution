@@ -10,7 +10,7 @@
 
 Project-AI-Revolution 按「行业 → 细分行业 → 条目」组织内容，跟踪 AI 在真实行业中引发的产品、流程、就业、组织结构与监管变化，并保留证据链。
 
-- **结构化**：每个条目包含固定字段（时间、行业、类型、影响、置信度、来源等），可被脚本索引与检索。
+- **结构化**：每个条目包含固定字段（时间、行业、类型、影响、置信度、革命阶段、结果方向等），可被脚本索引与检索。
 - **双语**：默认中文主稿，配英文译稿；未完成翻译显式标注 `translation_status: pending`。
 - **可追溯**：关键事实要求一手来源（企业公告、监管文件、论文、统计数据）或两个独立高质量来源，并记录访问时间与存档链接。
 - **人机协作透明**：AI 辅助生成的草稿、摘要、翻译必须标注，经人工复核后才可发布。
@@ -77,7 +77,7 @@ python -m unittest discover -s tests -v
 | [docs/01-taxonomy.md](docs/01-taxonomy.md) | 行业分类、命名规则与新增/改名流程 |
 | [docs/02-entry-schema.md](docs/02-entry-schema.md) | 条目 frontmatter 字段、来源子字段、状态与模板占位符 |
 | [docs/06-sources.md](docs/06-sources.md) | 信息来源分级、采集渠道与取证规范 |
-| [docs/07-revolution-criteria.md](docs/07-revolution-criteria.md) | 革命判定标准、五项门槛与阶段/归因字段 |
+| [docs/07-revolution-criteria.md](docs/07-revolution-criteria.md) | 革命判定标准、五项门槛与阶段/归因/结果方向字段 |
 | [LICENSE](LICENSE) | MITNC-1.1 许可全文 |
 
 ## 路线图
@@ -98,7 +98,7 @@ python -m unittest discover -s tests -v
 
 Project-AI-Revolution tracks how AI is transforming real industries. Content is organized as **industry → sub-industry → entries**, written in **Chinese (primary) and English**, and backed by traceable sources.
 
-- **Structured**: fixed metadata for every entry (date, industry, type, impact, confidence, sources).
+- **Structured**: fixed metadata for every entry (date, industry, type, impact, confidence, stage, valence, sources).
 - **Bilingual**: Chinese primary draft paired with an English translation; missing translations are marked `translation_status: pending`.
 - **Evidence-based**: key claims require primary sources (official announcements, regulations, papers, statistics) or two independent high-quality sources.
 - **Transparent AI assistance**: AI-generated drafts/translations are labeled and reviewed by humans before publishing.

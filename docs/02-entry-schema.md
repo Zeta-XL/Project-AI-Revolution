@@ -1,6 +1,6 @@
 # 条目字段与模板规范
 
-> 版本：v0.1（2026-12-31）
+> 版本：v0.2（2026-12-31，补充结果方向与负面后果字段）
 > 许可证：MITNC-1.1（见 [LICENSE](../LICENSE)）
 > 配套：[实施计划](00-plan.md) 第 4 节、[分类规范](01-taxonomy.md)、[革命判定标准](07-revolution-criteria.md)、[来源规范](06-sources.md)
 
@@ -33,15 +33,17 @@
 | `subindustry` | taxonomy 细分 id | 是 | 例如 `diagnostics` |
 | `type` | `event \| analysis \| overview \| dataset \| tool` | 是 | 见 `docs/00-plan.md` 内容类型 |
 | `status` | `draft \| review \| published` | 是 | 初始为 `draft`；发布需人工评审 |
-| `impact` | 整数 1–5 | 是 | 影响程度；不等于证据置信度 |
+| `impact` | 整数 1–5 | 是 | 影响程度（幅度）；不等于正面程度、结果方向或证据置信度 |
 | `confidence` | `high \| medium \| low` | 是 | 证据把握度；与 `impact` 语义分离 |
 | `stage` | `signal \| trend \| revolution` | 是 | 证据成熟度，定义见 `docs/07-revolution-criteria.md` |
 | `scope` | `subsector \| industry \| cross_industry` | 是 | 本条主张的影响范围；`subsector` 对应项目的细分行业 |
 | `attribution` | `AI-induced \| AI-enabled/accelerated \| unclear` | 是 | AI 在变化中的因果角色 |
+| `valence` | `positive \| negative \| mixed \| unclear \| contested` | 是 | 结果方向；与 `attribution` 独立，定义见 `docs/07-revolution-criteria.md` |
 | `revolution_dims` | 字符串列表 | 条件必填 | 取值见第 4 节；`stage: revolution` 时至少一项，其他阶段可为空列表 |
 | `evidence_checklist` | 映射 | 是 | 五项门槛逐项状态与理由，见第 4 节 |
-| `counterevidence` | 字符串 | 是 | 主要反证与替代解释；无则写「目前未识别」 |
+| `counterevidence` | 字符串 | 是 | 主要反证与替代解释；只记录对因果主张的挑战，无则写「目前未识别」 |
 | `distribution_impact` | 字符串 | 是 | 受益方、受损方与分配影响；不清楚写「尚不清楚」 |
+| `negative_impacts` | 字符串 | 是 | 已识别或已有证据的负面后果；无则写「目前未识别」 |
 | `evidence_notes` | 字符串 | 是 | 机制、观察范围、时间跨度、指标口径、来源与独立性说明 |
 | `tags` | 字符串列表 | 是 | 至少 1 个；小写英文 kebab-case；词表后续统一 |
 | `summary` | 字符串 | 是 | 当前语言的一句话摘要 |
@@ -53,8 +55,10 @@
 - 所有日期为 `YYYY-MM-DD`；`updated >= date`。
 - 列表字段使用 YAML 列表语法；无内容的可选列表写 `[]`。
 - `confidence`、`impact`、`stage` 三者不是同一概念：分别表示证据把握度、影响程度、证据成熟度。
+- `attribution`、`valence`、`impact`、`stage` 分别表示因果角色、结果方向、影响幅度、证据成熟度，不得互相替代。
+- `negative_impacts` 记录负面后果，`counterevidence` 记录反证或替代解释；二者不得混写。
 - `stage: signal` 的条目可以保留为 `draft`，用于积累证据；不得为了「看起来重要」提高 `stage`。
-- `translation_status`、`stage`、`scope`、`attribution` 的中英文文件必须一致。
+- `translation_status`、`stage`、`scope`、`attribution`、`valence` 的中英文文件必须一致。
 
 ## 3. `sources` 子字段
 
@@ -76,6 +80,7 @@
 - C 级来源只能作为线索，不得单独支撑事实。
 - 多篇转述同一报告仍属于同一条证据链，不计作独立来源。
 - 来源标题保持原文，不在译稿中翻译或改写；中英文文件使用相同的 `sources`。
+- 正面与负面案例适用相同的来源门槛。负面案例仍需证明 AI 对负面变化的因果贡献，不能只凭结果恶化或时间先后。
 
 ## 4. 革命判定相关字段
 
@@ -84,6 +89,8 @@
 `revolution_dims` 允许值：
 
 `value_creation`、`labor_division`、`business_model`、`market_structure`、`power_distribution`、`institutional_governance`。
+
+`valence` 允许值：`positive | negative | mixed | unclear | contested`。它记录结果方向，不记录 AI 的因果角色（`attribution`）或证据成熟度（`stage`）；定义见 [docs/07-revolution-criteria.md](07-revolution-criteria.md) 第 2 节。
 
 `evidence_checklist` 必须包含五个固定键：
 
@@ -134,7 +141,7 @@ AI 生成的草稿、摘要或翻译不得直接标为 `published`，必须保�
 
 `pending` 时校验脚本应给出告警而非静默放过；`machine-draft` 不得直接改为 `synced`，需经过人工复核。
 
-中英文文件存在时，以下核心元数据应一致：`id`、`translation`、`date`、`updated`、`industry`、`subindustry`、`type`、`status`、`impact`、`confidence`、`stage`、`scope`、`attribution`、`revolution_dims`、`tags`、`sources`；`evidence_checklist` 的五个门槛 `status` 必须一致，`note` 按语言填写。`counterevidence`、`distribution_impact`、`evidence_notes` 属自由文本，要求语义一致但不要求逐字相同，由人工评审核对。`lang`、`title`、`summary` 与正文按语言本地化。
+中英文文件存在时，以下核心元数据应一致：`id`、`translation`、`date`、`updated`、`industry`、`subindustry`、`type`、`status`、`impact`、`confidence`、`stage`、`scope`、`attribution`、`valence`、`revolution_dims`、`tags`、`sources`；`evidence_checklist` 的五个门槛 `status` 必须一致，`note` 按语言填写。`counterevidence`、`distribution_impact`、`negative_impacts`、`evidence_notes` 属自由文本，要求语义一致但不要求逐字相同，由人工评审核对。`lang`、`title`、`summary` 与正文按语言本地化。
 
 ## 6. 正文结构
 
@@ -154,6 +161,7 @@ AI 生成的草稿、摘要或翻译不得直接标为 `published`，必须保�
 - 事实性结论必须能对应到 `sources` 中的来源。
 - 区分事实与判断；不确定的内容明确标注。
 - 革命判定字段中的 `counterevidence` 与正文「不确定性或反方观点」应相互呼应。
+- 负面后果写入 `negative_impacts` 与正文「谁受影响」；不要把负面后果当作反证，也不要把反证当作负面后果。
 
 ## 7. 模板与占位符
 
@@ -166,7 +174,7 @@ AI 生成的草稿、摘要或翻译不得直接标为 `published`，必须保�
 
 占位符使用双花括号，例如 `{{title}}`、`{{date}}`。复制或生成条目时必须替换全部占位符，不得把 `{{...}}` 留在正式条目中。
 
-条目模板中的默认值（`draft`、`pending`、`signal`、`subsector`、`unclear`、`impact: 3`、`confidence: low` 等）只是待判断的初始占位，不是对事实、影响力或革命阶段的结论。
+条目模板中的默认值（`draft`、`pending`、`signal`、`subsector`、`unclear`、`impact: 3`、`confidence: low` 等）只是待判断的初始占位，不是对事实、影响力、结果方向或革命阶段的结论。
 
 行业模板占位符：
 
@@ -200,9 +208,11 @@ AI 生成的草稿、摘要或翻译不得直接标为 `published`，必须保�
 
 - 文件名、`id`、日期格式与 `industry`/`subindustry` 合法且来自 taxonomy；
 - 必填字段完整、枚举值合法、`updated >= date`；
+- `valence` 属于允许值；`negative_impacts` 与 `counterevidence` 均为非空字符串；
 - `sources` 非空，子字段完整，URL 为 http(s)；
 - `evidence_checklist` 含五个固定键，状态值合法；
 - `stage: revolution` 时 `revolution_dims` 至少一项，四项硬门槛为 `supported`；
+- 负面案例与正面案例适用同一四项硬门槛和来源要求；
 - 中英文配对存在时核心元数据一致（`evidence_checklist` 比较门槛 `status`，自由文本比较语义）；英文缺失时 `translation_status` 必须为 `pending`；
 - `translation_status: synced` 时英文文件存在；不允许多个条目共用相同 `id`（同一配对除外）；
 - 模板占位符 `{{...}}` 残留在正式条目中时报错。

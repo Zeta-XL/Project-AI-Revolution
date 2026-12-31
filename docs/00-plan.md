@@ -129,6 +129,7 @@ confidence: medium            # high | medium | low
 stage: trend                  # signal | trend | revolution
 scope: subsector              # subsector | industry | cross_industry
 attribution: AI-induced       # AI-induced | AI-enabled/accelerated | unclear
+valence: mixed                # positive | negative | mixed | unclear | contested
 revolution_dims: [business_model]
 evidence_checklist:
   causal_contribution: { status: partial, note: 机制可解释，但替代解释未排除 }
@@ -138,6 +139,7 @@ evidence_checklist:
   institutional_response: { status: partial, note: 监管讨论已出现（佐证项） }
 counterevidence: 目前未识别主要反证
 distribution_impact: 受益方、受损方或尚不清楚
+negative_impacts: 目前未识别
 evidence_notes: 机制、观察范围、时间跨度、来源与独立性说明
 tags: [ai, triage]
 summary: 一句话摘要
@@ -156,7 +158,7 @@ sources:
 - 事件正文固定段落：发生了什么 / 为什么重要 / 谁受影响 / 证据与来源 / 不确定性或反方观点。
 - 每个事实性结论至少 1 个可访问来源；转载只做短引用并注明出处，不复制全文。
 - 字段明细、`sources` 子字段、模板占位符与校验要求见 [docs/02-entry-schema.md](02-entry-schema.md)；模板位于 `templates/industry/` 与 `templates/entry/`。
-- 革命判定字段（`stage`、`scope`、`attribution`、`revolution_dims`、`evidence_checklist` 等）的含义、门槛与填写要求见 [docs/07-revolution-criteria.md](07-revolution-criteria.md)。
+- 革命判定字段（`stage`、`scope`、`attribution`、`valence`、`revolution_dims`、`evidence_checklist` 等）的含义、门槛与填写要求见 [docs/07-revolution-criteria.md](07-revolution-criteria.md)。
 - 翻译前先维护 `docs/05-glossary.md`；专有名词、数字、日期、单位不得在翻译中改变含义。
 - AI 生成的草稿/译文必须标注 `translation: machine-draft`，经人工确认后才可改为 `synced`。
 - 允许英文稿缺失，但 frontmatter 必须 `translation_status: pending`，校验脚本给出告警而非静默放过。

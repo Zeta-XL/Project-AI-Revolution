@@ -77,6 +77,7 @@ def _entry_record(
         "stage": zh_meta["stage"],
         "scope": zh_meta["scope"],
         "attribution": zh_meta["attribution"],
+        "valence": zh_meta["valence"],
         "revolution_dims": zh_meta["revolution_dims"],
         "evidence_checklist": evidence_statuses,
         "translation": zh_meta["translation"],
@@ -89,6 +90,10 @@ def _entry_record(
         "summary": {
             "zh": zh_meta["summary"],
             "en": en_meta["summary"] if en_meta is not None else None,
+        },
+        "negative_impacts": {
+            "zh": zh_meta["negative_impacts"],
+            "en": en_meta["negative_impacts"] if en_meta is not None else None,
         },
         "tags": zh_meta["tags"],
         "sources": zh_meta["sources"],
@@ -188,8 +193,14 @@ def _search_documents(
             continue
         title = entry["title"].get(language) or entry["title"]["zh"]
         summary = entry["summary"].get(language) or entry["summary"]["zh"]
+        negative = (
+            entry["negative_impacts"].get(language)
+            or entry["negative_impacts"]["zh"]
+        )
         body = bodies[entry["id"]].get(language, "")
-        text = "\n".join([title, summary, " ".join(entry["tags"]), body])
+        text = "\n".join(
+            [title, summary, negative, " ".join(entry["tags"]), body]
+        )
         documents.append(
             {
                 "id": entry["id"],
@@ -202,6 +213,7 @@ def _search_documents(
                 "subindustry": entry["subindustry"],
                 "type": entry["type"],
                 "stage": entry["stage"],
+                "valence": entry["valence"],
                 "status": entry["status"],
                 "url": entry["urls"][language],
                 "path": path,
@@ -306,6 +318,7 @@ def _timeline_groups(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "title": entry["title"],
                 "type": entry["type"],
                 "stage": entry["stage"],
+                "valence": entry["valence"],
                 "status": entry["status"],
                 "industry": entry["industry"],
                 "subindustry": entry["subindustry"],

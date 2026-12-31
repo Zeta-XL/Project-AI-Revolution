@@ -140,6 +140,8 @@ class TestScaffoldAndEntry(ScriptTestCase):
         self.assertIn("title: \"测试条目\"", zh_text)
         self.assertIn("tags: [\"ai\"]", zh_text)
         self.assertIn("status: draft", zh_text)
+        self.assertIn("valence: unclear", zh_text)
+        self.assertIn("negative_impacts:", zh_text)
 
         result = self.run_script("validate.py")
         self.assertIn("校验通过", result.stdout)
@@ -261,6 +263,41 @@ class TestValidationFailures(ScriptTestCase):
         result = self.run_script("validate.py", expect=1)
         self.assertIn("中英核心元数据不一致：impact", result.stdout)
 
+    def test_invalid_valence_is_rejected(self) -> None:
+        zh, en = self.create_entry()
+        for path in (zh, en):
+            text = path.read_text(encoding="utf-8")
+            path.write_text(
+                text.replace("valence: unclear", "valence: catastrophic"),
+                encoding="utf-8",
+            )
+        result = self.run_script("validate.py", expect=1)
+        self.assertIn("valence 非法", result.stdout)
+
+    def test_pair_valence_must_match(self) -> None:
+        zh, en = self.create_entry()
+        text = en.read_text(encoding="utf-8")
+        en.write_text(
+            text.replace("valence: unclear", "valence: positive"),
+            encoding="utf-8",
+        )
+        result = self.run_script("validate.py", expect=1)
+        self.assertIn("中英核心元数据不一致：valence", result.stdout)
+
+    def test_negative_impacts_cannot_be_empty(self) -> None:
+        zh, en = self.create_entry()
+        for path in (zh, en):
+            text = path.read_text(encoding="utf-8")
+            path.write_text(
+                text.replace(
+                    'negative_impacts: "待补充；若未识别明确负面后果，填写「目前未识别」"',
+                    'negative_impacts: ""',
+                ),
+                encoding="utf-8",
+            )
+        result = self.run_script("validate.py", expect=1)
+        self.assertIn("negative_impacts 必须是非空字符串", result.stdout)
+
 
 class TestIndexAndSite(ScriptTestCase):
     def setUp(self) -> None:
@@ -342,6 +379,8 @@ class TestIndexAndSite(ScriptTestCase):
         self.assertEqual(published["title"]["en"], "Published Entry")
         self.assertEqual(published["languages"], ["zh", "en"])
         self.assertEqual(published["urls"]["en"].split("/")[0], "en")
+        self.assertEqual(published["valence"], "unclear")
+        self.assertIn("zh", published["negative_impacts"])
         self.assertEqual(
             published["paths"]["zh"],
             f"industries/robotics/industrial-robots/entries/{TODAY}-example-event.md",
@@ -351,6 +390,16 @@ class TestIndexAndSite(ScriptTestCase):
         zh_home = (self.root / "site" / "index.html").read_text(encoding="utf-8")
         self.assertIn("已发布条目", zh_home)
         self.assertNotIn("草稿条目", zh_home)
+        zh_latest = (self.root / "site" / "latest" / "index.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("data-valence-filter", zh_latest)
+        self.assertIn('data-valence="unclear"', zh_latest)
+        self.assertIn("valence-filter-button", zh_latest)
+        zh_timeline = (self.root / "site" / "timeline" / "index.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn('data-valence="unclear"', zh_timeline)
         site_readme = (
             self.root / ".site-src" / "industries" / "robotics" / "README.en.md"
         ).read_text(encoding="utf-8")

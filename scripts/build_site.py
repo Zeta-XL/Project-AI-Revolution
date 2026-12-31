@@ -31,6 +31,23 @@ STAGE_LABELS = {
     "en": {"signal": "Signal", "trend": "Trend", "revolution": "Revolution"},
 }
 
+VALENCE_LABELS = {
+    "zh": {
+        "positive": "正面",
+        "negative": "负面",
+        "mixed": "混合",
+        "unclear": "未明",
+        "contested": "有争议",
+    },
+    "en": {
+        "positive": "Positive",
+        "negative": "Negative",
+        "mixed": "Mixed",
+        "unclear": "Unclear",
+        "contested": "Contested",
+    },
+}
+
 LABELS = {
     "zh": {
         "home": "首页",
@@ -46,6 +63,9 @@ LABELS = {
         "entry": "条目",
         "industry": "行业",
         "stage": "阶段",
+        "valence": "方向",
+        "all": "全部",
+        "filter_by_valence": "按方向筛选：",
         "industry_stats": "（{entries} 条条目，{subs} 个细分）",
         "sub_stats": "（{entries} 条）",
         "placeholder_note": "本页为站点骨架占位页，尚未录入内容。",
@@ -68,6 +88,9 @@ LABELS = {
         "entry": "Entry",
         "industry": "Industry",
         "stage": "Stage",
+        "valence": "Direction",
+        "all": "All",
+        "filter_by_valence": "Filter by direction:",
         "industry_stats": " ({entries} entries, {subs} sub-industries)",
         "sub_stats": " ({entries} entries)",
         "placeholder_note": "This is a generated site scaffold page with no content yet.",
@@ -145,8 +168,9 @@ def _render_entry_table(
 ) -> str:
     labels = LABELS[language]
     lines = [
-        f"| {labels['date']} | {labels['entry']} | {labels['industry']} | {labels['stage']} |",
-        "|---|---|---|---|",
+        f"| {labels['date']} | {labels['entry']} | {labels['industry']} | "
+        f"{labels['stage']} | {labels['valence']} |",
+        "|---|---|---|---|---|",
     ]
     for entry in entries:
         title = _inline(_title(entry, language), table=True)
@@ -157,10 +181,66 @@ def _render_entry_table(
             table=True,
         )
         stage_label = STAGE_LABELS[language][entry["stage"]]
+        valence = entry["valence"]
+        valence_label = VALENCE_LABELS[language][valence]
+        valence_cell = (
+            f'<span class="valence-tag" data-valence="{valence}">'
+            f"{valence_label}</span>"
+        )
         lines.append(
-            f"| {entry['date']} | [{title}]({path}) | {industry_label} | {stage_label} |"
+            f"| {entry['date']} | [{title}]({path}) | {industry_label} | "
+            f"{stage_label} | {valence_cell} |"
         )
     return "\n".join(lines)
+
+
+def _render_valence_filter(language: str) -> str:
+    labels = LABELS[language]
+    buttons: list[str] = [
+        f'<button type="button" class="valence-filter-button is-active" '
+        f'data-valence-target="all">{labels["all"]}</button>'
+    ]
+    for valence in ("positive", "negative", "mixed", "unclear", "contested"):
+        label = VALENCE_LABELS[language][valence]
+        buttons.append(
+            f'<button type="button" class="valence-filter-button" '
+            f'data-valence-target="{valence}">{label}</button>'
+        )
+    return "\n".join(
+        [
+            '<div class="valence-filter" data-valence-filter>',
+            f'<span class="valence-filter-label">{labels["filter_by_valence"]}</span>',
+            " ".join(buttons),
+            "</div>",
+            "",
+            "<script>",
+            "(function () {",
+            "  var controls = document.querySelector('[data-valence-filter]');",
+            "  if (!controls) { return; }",
+            "  var buttons = controls.querySelectorAll(",
+            "    'button[data-valence-target]'",
+            "  );",
+            "  var rows = document.querySelectorAll(",
+            "    'article table tbody tr'",
+            "  );",
+            "  Array.prototype.forEach.call(buttons, function (button) {",
+            "    button.addEventListener('click', function () {",
+            "      var target = button.getAttribute('data-valence-target');",
+            "      Array.prototype.forEach.call(buttons, function (item) {",
+            "        item.classList.toggle('is-active', item === button);",
+            "      });",
+            "      Array.prototype.forEach.call(rows, function (row) {",
+            "        var tag = row.querySelector('.valence-tag');",
+            "        var valence = tag ? tag.getAttribute('data-valence') : '';",
+            "        row.style.display =",
+            "          (target === 'all' || valence === target) ? '' : 'none';",
+            "      });",
+            "    });",
+            "  });",
+            "})();",
+            "</script>",
+        ]
+    )
 
 
 def _render_home(
@@ -250,6 +330,7 @@ def _render_latest(
                 entries, language, industry_names, subindustry_names
             )
         )
+        lines += ["", _render_valence_filter(language)]
         lines += ["", f"[{labels['timeline']}](timeline.md)"]
     else:
         lines.append(labels["empty"])
@@ -278,10 +359,14 @@ def _render_timeline(
         for entry in entries:
             if entry["date"][:7] != month:
                 continue
+            valence = entry["valence"]
+            valence_label = VALENCE_LABELS[language][valence]
             lines.append(
                 f"- {entry['date']} · "
                 f"[{_inline(_title(entry, language))}]({_entry_link(entry, language)})"
                 f" · {STAGE_LABELS[language][entry['stage']]}"
+                f' · <span class="valence-tag" data-valence="{valence}">'
+                f"{valence_label}</span>"
             )
         lines.append("")
     return "\n".join(lines)

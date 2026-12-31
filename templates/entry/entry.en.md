@@ -15,6 +15,7 @@ confidence: low
 stage: signal
 scope: subsector
 attribution: unclear
+valence: unclear
 revolution_dims: []
 evidence_checklist:
   causal_contribution: { status: insufficient, note: "Not yet assessed" }
@@ -22,8 +23,9 @@ evidence_checklist:
   sector_materiality: { status: insufficient, note: "Not yet assessed" }
   durability: { status: insufficient, note: "Not yet assessed" }
   institutional_response: { status: insufficient, note: "Not yet assessed (supporting gate)" }
-counterevidence: "To be completed; write 'No major counterevidence identified yet' if none found."
+counterevidence: "To be completed; record only counterevidence or alternative explanations; write 'No major counterevidence identified yet' if none found."
 distribution_impact: "To be completed; write 'Unclear' if unknown."
+negative_impacts: "To be completed; write 'None identified yet' if no clear negative impacts are found."
 evidence_notes: "To be completed: mechanism, observation scope, time span, sources, and independence."
 tags: []
 summary: "{{summary_en}}"

@@ -23,7 +23,7 @@
 - [ ] 先定条目 slug：`<YYYY-MM-DD>-<slug>.md`，小写 kebab-case
 - [ ] 使用 `python scripts/new_entry.py ...` 或复制 `templates/entry/`
 - [ ] 字段明细、来源子字段与模板占位符按 `docs/02-entry-schema.md` 核对
-- [ ] frontmatter 必填：`id / title / lang / translation / translation_status / date / updated / industry / subindustry / type / status / impact / confidence / stage / scope / attribution / evidence_checklist / counterevidence / distribution_impact / evidence_notes / tags / summary / sources`
+- [ ] frontmatter 必填：`id / title / lang / translation / translation_status / date / updated / industry / subindustry / type / status / impact / confidence / stage / scope / attribution / valence / evidence_checklist / counterevidence / distribution_impact / negative_impacts / evidence_notes / tags / summary / sources`
 - [ ] `stage: revolution` 时 `revolution_dims` 至少一项
 - [ ] 正文段落齐全：发生了什么 / 为什么重要 / 谁受影响 / 证据与来源 / 不确定性或反方观点
 - [ ] 每个事实性结论至少 1 个可访问来源，附 `published` 与 `accessed`
@@ -49,9 +49,12 @@
 
 - [ ] 明确被评估的变化、主张范围与 `scope`（`subsector | industry | cross_industry`）
 - [ ] 填写 `attribution`（`AI-induced | AI-enabled/accelerated | unclear`），说明 AI 作用机制与替代解释
+- [ ] 独立填写 `valence`（`positive | negative | mixed | unclear | contested`），不把结果方向与 `attribution` 混用
 - [ ] 逐项填写 `evidence_checklist`：`revolution` 的前四项硬门槛须为 `supported`，第五项 `institutional_response` 仅为佐证
 - [ ] `revolution` 至少记录一项有证据支持的 `revolution_dims`
-- [ ] `counterevidence`、`distribution_impact`、`evidence_notes` 必填；无主要反证时写「目前未识别」
+- [ ] `counterevidence`、`distribution_impact`、`negative_impacts`、`evidence_notes` 必填；无主要反证或未识别负面后果时写「目前未识别」
+- [ ] 负面案例与正面案例适用相同的因果证明和来源门槛；结果恶化或时间先后不能替代 AI 因果贡献
+- [ ] `negative_impacts` 与 `counterevidence` 分开：前者记负面后果，后者记反证或替代解释
 - [ ] 核查证据独立性：多篇转述同一报告算同一条证据链；关键判断仅依赖单一来源时降低 `confidence` 或暂缓 `revolution`
 - [ ] `stage` 是可更新判断，出现新反证或扩散停滞时重新评估并可下调
 - [ ] 判定细节见 [`docs/07-revolution-criteria.md`](docs/07-revolution-criteria.md)

@@ -15,6 +15,7 @@ confidence: low
 stage: signal
 scope: subsector
 attribution: unclear
+valence: unclear
 revolution_dims: []
 evidence_checklist:
   causal_contribution: { status: insufficient, note: "待评估" }
@@ -22,8 +23,9 @@ evidence_checklist:
   sector_materiality: { status: insufficient, note: "待评估" }
   durability: { status: insufficient, note: "待评估" }
   institutional_response: { status: insufficient, note: "待评估（佐证项）" }
-counterevidence: "待补充；若未识别主要反证，填写「目前未识别」"
+counterevidence: "待补充；只记录反证或替代解释，若未识别填写「目前未识别」"
 distribution_impact: "待补充；不清楚时填写「尚不清楚」"
+negative_impacts: "待补充；若未识别明确负面后果，填写「目前未识别」"
 evidence_notes: "待补充：机制、观察范围、时间跨度、来源与独立性说明"
 tags: []
 summary: "{{summary}}"
