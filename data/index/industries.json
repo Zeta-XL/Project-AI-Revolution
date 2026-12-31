@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "industries": [
+    {
+      "id": "healthcare-pharma",
+      "name": {
+        "zh": "医疗健康",
+        "en": "Healthcare & Pharma"
+      },
+      "status": "active",
+      "aliases": [],
+      "path": "industries/healthcare-pharma",
+      "entry_count": 0,
+      "subindustries": [
+        {
+          "id": "diagnostics",
+          "name": {
+            "zh": "诊断与影像",
+            "en": "Diagnostics & Imaging"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/healthcare-pharma/diagnostics",
+          "entry_count": 0
+        },
+        {
+          "id": "drug-discovery",
+          "name": {
+            "zh": "药物研发",
+            "en": "Drug Discovery"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/healthcare-pharma/drug-discovery",
+          "entry_count": 0
+        },
+        {
+          "id": "clinical-care",
+          "name": {
+            "zh": "临床诊疗",
+            "en": "Clinical Care"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/healthcare-pharma/clinical-care",
+          "entry_count": 0
+        },
+        {
+          "id": "health-operations",
+          "name": {
+            "zh": "医疗运营与支付",
+            "en": "Health Operations & Payer"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/healthcare-pharma/health-operations",
+          "entry_count": 0
+        }
+      ]
+    },
+    {
+      "id": "finance-insurance",
+      "name": {
+        "zh": "金融保险",
+        "en": "Finance & Insurance"
+      },
+      "status": "active",
+      "aliases": [],
+      "path": "industries/finance-insurance",
+      "entry_count": 0,
+      "subindustries": [
+        {
+          "id": "banking-lending",
+          "name": {
+            "zh": "银行与信贷",
+            "en": "Banking & Lending"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/finance-insurance/banking-lending",
+          "entry_count": 0
+        },
+        {
+          "id": "insurance",
+          "name": {
+            "zh": "保险",
+            "en": "Insurance"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/finance-insurance/insurance",
+          "entry_count": 0
+        },
+        {
+          "id": "asset-management",
+          "name": {
+            "zh": "资产管理",
+            "en": "Asset Management"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/finance-insurance/asset-management",
+          "entry_count": 0
+        },
+        {
+          "id": "risk-compliance",
+          "name": {
+            "zh": "风控与合规",
+            "en": "Risk & Compliance"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/finance-insurance/risk-compliance",
+          "entry_count": 0
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "name": {
+        "zh": "教育",
+        "en": "Education"
+      },
+      "status": "active",
+      "aliases": [],
+      "path": "industries/education",
+      "entry_count": 0,
+      "subindustries": [
+        {
+          "id": "k12-basic",
+          "name": {
+            "zh": "基础教育",
+            "en": "K-12 Education"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/education/k12-basic",
+          "entry_count": 0
+        },
+        {
+          "id": "higher-education",
+          "name": {
+            "zh": "高等教育",
+            "en": "Higher Education"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/education/higher-education",
+          "entry_count": 0
+        },
+        {
+          "id": "vocational-training",
+          "name": {
+            "zh": "职业与技能培训",
+            "en": "Vocational & Skills Training"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/education/vocational-training",
+          "entry_count": 0
+        },
+        {
+          "id": "assessment-tutoring",
+          "name": {
+            "zh": "考试评估与辅导",
+            "en": "Assessment & Tutoring"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/education/assessment-tutoring",
+          "entry_count": 0
+        }
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "name": {
+        "zh": "制造",
+        "en": "Manufacturing"
+      },
+      "status": "active",
+      "aliases": [],
+      "path": "industries/manufacturing",
+      "entry_count": 0,
+      "subindustries": [
+        {
+          "id": "production-operations",
+          "name": {
+            "zh": "生产运营",
+            "en": "Production Operations"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/manufacturing/production-operations",
+          "entry_count": 0
+        },
+        {
+          "id": "quality-inspection",
+          "name": {
+            "zh": "质量检测",
+            "en": "Quality Inspection"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/manufacturing/quality-inspection",
+          "entry_count": 0
+        },
+        {
+          "id": "industrial-maintenance",
+          "name": {
+            "zh": "设备维护",
+            "en": "Industrial Maintenance"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/manufacturing/industrial-maintenance",
+          "entry_count": 0
+        },
+        {
+          "id": "supply-chain",
+          "name": {
+            "zh": "供应链协同",
+            "en": "Supply Chain"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/manufacturing/supply-chain",
+          "entry_count": 0
+        }
+      ]
+    },
+    {
+      "id": "software-it-services",
+      "name": {
+        "zh": "软件与 IT 服务",
+        "en": "Software & IT Services"
+      },
+      "status": "active",
+      "aliases": [],
+      "path": "industries/software-it-services",
+      "entry_count": 0,
+      "subindustries": [
+        {
+          "id": "software-development",
+          "name": {
+            "zh": "软件开发",
+            "en": "Software Development"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/software-it-services/software-development",
+          "entry_count": 0
+        },
+        {
+          "id": "cloud-infrastructure",
+          "name": {
+            "zh": "云与基础设施",
+            "en": "Cloud & Infrastructure"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/software-it-services/cloud-infrastructure",
+          "entry_count": 0
+        },
+        {
+          "id": "cybersecurity",
+          "name": {
+            "zh": "网络安全",
+            "en": "Cybersecurity"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/software-it-services/cybersecurity",
+          "entry_count": 0
+        },
+        {
+          "id": "it-services",
+          "name": {
+            "zh": "IT 咨询与服务",
+            "en": "IT Consulting & Services"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/software-it-services/it-services",
+          "entry_count": 0
+        }
+      ]
+    }
+  ]
+}

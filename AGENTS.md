@@ -49,10 +49,12 @@ Project-AI-Revolution 持续记录 AI 给各行各业带来的变革，按「行
 ```bash
 python -m pip install -r requirements.txt
 python scripts/validate.py
+python scripts/build_index.py
+python scripts/build_site.py
 python -m unittest discover -s tests -v
 ```
 
-`build_index.py`、`build_site.py` 等后续脚本尚未落地时，按 [CHECKLIST.md](CHECKLIST.md) 人工核对并说明未执行校验的原因。
+尚未落地的脚本（如 `check_links.py`）按 [CHECKLIST.md](CHECKLIST.md) 人工核对并说明未执行校验的原因。
 
 ## 提交与评审
 

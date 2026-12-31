@@ -15,7 +15,7 @@ Project-AI-Revolution 按「行业 → 细分行业 → 条目」组织内容，
 - **可追溯**：关键事实要求一手来源（企业公告、监管文件、论文、统计数据）或两个独立高质量来源，并记录访问时间与存档链接。
 - **人机协作透明**：AI 辅助生成的草稿、摘要、翻译必须标注，经人工复核后才可发布。
 
-项目当前处于**规划与规范阶段**，目录骨架、脚本与站点将按 [实施计划](docs/00-plan.md) 分阶段落地。
+项目当前处于**阶段 0（地基）**：分类表、模板、校验与索引脚本、双语站点骨架（0A–0D）已落地；CI 与流程文档将按 [实施计划](docs/00-plan.md) 继续推进。
 
 ## 内容类型
 
@@ -40,7 +40,8 @@ Project-AI-Revolution/
 ├── data/                     # taxonomy.yaml 与生成的索引
 ├── templates/                # 行业与条目模板
 ├── scripts/                  # 校验、脚手架、索引、站点脚本
-└── timeline/                 # 生成的时间线视图
+├── mkdocs.yml                # 双语站点配置
+└── site/                     # 生成站点（不提交）
 ```
 
 ## 快速开始
@@ -61,6 +62,8 @@ python scripts/new_entry.py --industry robotics --subindustry industrial-robots 
   --source-title "Example Report" --source-publisher "Example Org" --source-type report \
   --source-url https://example.com/report --source-published 2026-12-01 --source-accessed 2026-12-31
 python scripts/validate.py
+python scripts/build_index.py
+python scripts/build_site.py
 python -m unittest discover -s tests -v
 ```
 
@@ -79,7 +82,7 @@ python -m unittest discover -s tests -v
 
 ## 路线图
 
-- **阶段 0（地基）**：规范文档、模板、分类表、校验脚本、CI。
+- **阶段 0（地基，0A–0D 已落地）**：规范文档、模板、分类表、校验/索引脚本、双语站点骨架；0E 为 CI 与流程文档。
 - **阶段 1（脚手架）**：8–12 个一级行业与细分目录，行业/条目生成脚本。
 - **阶段 2（种子内容）**：行业总览与 20–30 条中英事件卡片，双语站点上线。
 - **阶段 3（自动化）**：链接检查、Issue/PR 模板、翻译草稿与术语表。

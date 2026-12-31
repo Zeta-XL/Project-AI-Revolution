@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import json
 import shutil
 import subprocess
 import sys
@@ -259,6 +260,131 @@ class TestValidationFailures(ScriptTestCase):
         en.write_text(text.replace("impact: 3", "impact: 5"), encoding="utf-8")
         result = self.run_script("validate.py", expect=1)
         self.assertIn("中英核心元数据不一致：impact", result.stdout)
+
+
+class TestIndexAndSite(ScriptTestCase):
+    def setUp(self) -> None:
+        super().setUp()
+        shutil.copy2(REPO_ROOT / "mkdocs.yml", self.root / "mkdocs.yml")
+
+    def _publish(self, zh: Path, en: Path) -> None:
+        for path in (zh, en):
+            text = path.read_text(encoding="utf-8")
+            text = text.replace("status: draft", "status: published")
+            text = text.replace(
+                "translation_status: pending", "translation_status: synced"
+            )
+            path.write_text(text, encoding="utf-8")
+
+    def test_empty_repository_builds_bilingual_site(self) -> None:
+        self.run_script("build_index.py")
+        industries = json.loads(
+            (self.root / "data" / "index" / "industries.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        entries = json.loads(
+            (self.root / "data" / "index" / "entries.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual(entries["entries"], [])
+        self.assertEqual(len(industries["industries"]), 5)
+        self.assertTrue(
+            (self.root / "data" / "index" / "search.zh.json").is_file()
+        )
+
+        self.run_script("build_site.py")
+        zh_home = (self.root / "site" / "index.html").read_text(encoding="utf-8")
+        en_home = (self.root / "site" / "en" / "index.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("行业导航", zh_home)
+        self.assertIn("Industries", en_home)
+        self.assertIn("lang=\"zh\"", zh_home)
+        self.assertIn("lang=\"en\"", en_home)
+        en_placeholder = (
+            self.root / ".site-src" / "industries" / "manufacturing" / "README.en.md"
+        ).read_text(encoding="utf-8")
+        zh_placeholder = (
+            self.root / ".site-src" / "industries" / "manufacturing" / "README.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("# Manufacturing", en_placeholder)
+        self.assertIn("# 制造", zh_placeholder)
+
+    def test_index_and_site_filter_unpublished_entries(self) -> None:
+        self.create_robotics()
+        published_zh, published_en = self.create_entry(
+            {"title": "已发布条目", "title-en": "Published Entry"}
+        )
+        self._publish(published_zh, published_en)
+        self.create_entry(
+            {
+                "slug": "draft-event",
+                "title": "草稿条目",
+                "title-en": "Draft Entry",
+                "summary": "草稿摘要。",
+                "summary-en": "Draft summary.",
+            }
+        )
+
+        self.run_script("build_index.py")
+        entries = json.loads(
+            (self.root / "data" / "index" / "entries.json").read_text(
+                encoding="utf-8"
+            )
+        )["entries"]
+        self.assertEqual(len(entries), 2)
+        published = next(
+            entry for entry in entries if entry["status"] == "published"
+        )
+        self.assertEqual(published["title"]["zh"], "已发布条目")
+        self.assertEqual(published["title"]["en"], "Published Entry")
+        self.assertEqual(published["languages"], ["zh", "en"])
+        self.assertEqual(published["urls"]["en"].split("/")[0], "en")
+        self.assertEqual(
+            published["paths"]["zh"],
+            f"industries/robotics/industrial-robots/entries/{TODAY}-example-event.md",
+        )
+
+        self.run_script("build_site.py")
+        zh_home = (self.root / "site" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("已发布条目", zh_home)
+        self.assertNotIn("草稿条目", zh_home)
+        site_readme = (
+            self.root / ".site-src" / "industries" / "robotics" / "README.en.md"
+        ).read_text(encoding="utf-8")
+        self.assertNotIn(".en.md", site_readme)
+        self.assertNotIn("English version", site_readme)
+        self.assertTrue(
+            (
+                self.root
+                / "site"
+                / "industries"
+                / "robotics"
+                / "industrial-robots"
+                / "entries"
+                / f"{TODAY}-example-event"
+                / "index.html"
+            ).is_file()
+        )
+        self.assertTrue(
+            (
+                self.root
+                / "site"
+                / "en"
+                / "industries"
+                / "robotics"
+                / "industrial-robots"
+                / "entries"
+                / f"{TODAY}-example-event"
+                / "index.html"
+            ).is_file()
+        )
+
+        self.run_script("build_site.py", "--include-drafts")
+        zh_home = (self.root / "site" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("草稿条目", zh_home)
 
 
 if __name__ == "__main__":

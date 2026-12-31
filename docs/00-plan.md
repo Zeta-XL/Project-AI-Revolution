@@ -176,18 +176,19 @@ sources:
 | `scripts/build_site.py` | 调用 MkDocs 构建双语站点并做严格模式检查 | ✅ |
 | `scripts/tts.py` | 可选：生成中/英音频（如果“语音”指音频朗读） | 可选阶段 |
 
-0C 已落地 `scripts/new_industry.py`、`scripts/new_entry.py`、`scripts/validate.py`、`scripts/common.py` 与 `tests/test_scripts.py`；依赖见 `requirements.txt`，命令示例见 [README.md](../README.md)。
+0C/0D 已落地 `scripts/new_industry.py`、`scripts/new_entry.py`、`scripts/validate.py`、`scripts/common.py`、`scripts/build_index.py`、`scripts/build_site.py`、`tests/test_scripts.py`、`mkdocs.yml` 与 `requirements.txt`；生成的 `data/index/` 随仓库提交，命令示例见 [README.md](../README.md)。
 
 **CI（`.github/workflows/ci.yml`）**
 
 - 触发：push / pull_request。
-- 步骤：安装依赖 → `validate.py` → `build_index.py` → `mkdocs build --strict`。
+- 步骤：安装依赖 → `validate.py` → `build_index.py` → `build_site.py`（内部运行 `mkdocs build --strict`）。
 - PR 模板含检查清单：双语配对、来源、许可、无全文转载。
 
 ## 6. 站点与检索
 
 - 默认语言中文，英文位于 `/en/`；路径直接映射 `industries/<industry>/<subindustry>/entries/<slug>/`。
 - 首页展示：行业导航、最新条目、时间线、双语切换。
+- `scripts/build_site.py` 会先校验并生成 `.site-src/`（不提交），再用 MkDocs 严格模式构建到 `site/`（不提交）；默认只纳入 `published` 条目，`--include-drafts` 用于本地预览。
 - 搜索：MkDocs 内置搜索按语言分别生成索引，中文已支持分词检索；若后续内容量增大再评估 Meilisearch/Pagefind。
 - 部署：GitHub Pages（Actions 构建），保证 fork/clone 后本地一条命令可构建。
 
@@ -206,6 +207,7 @@ sources:
 ### 阶段 0：地基（0.5 天）
 
 - 落地 `docs/` 规范、`data/taxonomy.yaml` 初稿、`templates/`、`scripts/` 最小可用版本、CI。
+- 进展：0A 分类底座、0B 模板与字段规范、0C 最小脚本、0D 索引与站点骨架已落地；待完成 0E CI 与流程文档。
 - 验收：干净克隆后 `validate.py`、`build_index.py`、站点构建均通过（空库也通过）。
 
 ### 阶段 1：分类与脚手架（第 1 周）
@@ -218,7 +220,7 @@ sources:
 
 - 每行业至少 1 篇行业总览，全库累计 20–30 条事件卡片（中英齐全率 ≥ 70%，其余明确 pending）。
 - 上线双语站点与行业/最新/时间线页面。
-- 验收：`mkdocs build --strict` 通过；搜索中英文均可命中。
+- 验收：`python scripts/build_site.py` 通过；搜索中英文均可命中。
 
 ### 阶段 3：自动化与治理（第 3–4 周）
 
@@ -234,7 +236,7 @@ sources:
 
 - 任意新增条目：`validate.py` 通过，必填 frontmatter 完整，来源可访问。
 - 每个已发布条目有中文稿；英文稿存在或明确 `translation_status: pending` 且 CI 告警可见。
-- `mkdocs build --strict` 无错误；站点导航按行业/细分正确分组。
+- `python scripts/build_site.py` 无错误；站点导航按行业/细分正确分组。
 - 新行业、新条目均由脚本生成，不手工复制目录。
 - 不包含未授权全文转载；来源与许可合规。
 

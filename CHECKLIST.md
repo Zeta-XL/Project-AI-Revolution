@@ -58,9 +58,10 @@
 
 ## 6. 校验与提交
 
-- [ ] `python scripts/validate.py` 通过（脚本不存在时人工核对字段、双语配对、链接）
-- [ ] `python scripts/build_index.py` 更新索引（脚本落地后）
-- [ ] 站点可构建：`mkdocs build --strict` 或 `python scripts/build_site.py`
+- [ ] `python scripts/validate.py` 通过（脚本尚未覆盖的项人工核对字段、双语配对、链接）
+- [ ] `python scripts/build_index.py` 更新 `data/index/` 并提交生成结果
+- [ ] `python scripts/build_site.py` 严格构建双语站点（默认只含 `published`；本地预览可加 `--include-drafts`）
+- [ ] `python -m unittest discover -s tests -v` 通过
 - [ ] 未提交 `site/`、临时文件、密钥、隐私数据
 - [ ] commit 信息用中文说明改动目的
 - [ ] PR 描述中列出：改动条目、来源、双语状态、未执行校验的原因（如有）
