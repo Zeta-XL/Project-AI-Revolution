@@ -1,0 +1,32 @@
+AGENTS.md
+  h_1a2b5c4d997f9a 15,36
+CHECKLIST.md
+  h_1a2b5c4d997f9a 3,8,25-26
+README.md
+  h_1a2b5c4d997f9a 49,62,90
+docs/00-plan.md
+  h_1a2b5c4d997f9a 123,146-147,151,158
+docs/02-entry-schema.md
+  h_1a2b5c4d997f9a 1-210
+templates/entry/entry.en.md
+  h_1a2b5c4d997f9a 1-60
+templates/entry/entry.md
+  h_1a2b5c4d997f9a 1-60
+templates/industry/README.en.md
+  h_1a2b5c4d997f9a 1-27
+templates/industry/README.md
+  h_1a2b5c4d997f9a 1-27
+templates/industry/_meta.yaml
+  h_1a2b5c4d997f9a 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "61debff77a7299363c953c021a4cd32ae678cfb52d2629988aa18aab527d6f17",
+  "prompts": {},
+  "humans": {
+    "h_1a2b5c4d997f9a": {
+      "author": "zhaoxinlei <zhaoxinlei@meatimes.com>"
+    }
+  }
+}
