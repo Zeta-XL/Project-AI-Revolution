@@ -1,0 +1,18 @@
+CHECKLIST.md
+  h_dc18810fc2cb16 11-15
+README.md
+  h_dc18810fc2cb16 18,88
+docs/00-plan.md
+  h_dc18810fc2cb16 217-223,226
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5c098e5f342edfac5eca74b3b5c2ee8561932c6d404cd78b415a6e66a371c747",
+  "prompts": {},
+  "humans": {
+    "h_dc18810fc2cb16": {
+      "author": "Zeta-XL <fengzhixinlei@Foxmail.com>"
+    }
+  }
+}
