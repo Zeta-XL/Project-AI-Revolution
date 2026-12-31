@@ -78,6 +78,7 @@ Project-AI-Revolution/
 - 条目标题：`<YYYY-MM-DD>-<entry-slug>.md`，英文配对为同名 `.en.md`。
 - 一个条目只属于一个细分行业；跨行业分析放 `industries/_cross-industry/`（后续按需启用）。
 - 新增行业前必须更新 `data/taxonomy.yaml`；废弃/改名保留 `aliases`，避免旧链接失效。
+- 空的 `entries/` 目录使用 `.gitkeep` 占位，确保干净克隆后目录仍然存在；校验器会忽略点文件。
 
 ## 3. 行业分类体系
 
@@ -215,12 +216,12 @@ sources:
 ### 阶段 1：分类与脚手架（第 1 周）
 
 - 目标：完成 8–12 个一级行业 + 各自 2–4 个细分目录与双语 README，并补齐内部坏链校验。
-- 进展：1A、1B、1C 已落地（12 个一级行业、48 个细分及目录骨架、内部链接校验）；1D 待开始。
+- 进展：1A–1D 已完成（12 个一级行业、48 个细分及目录骨架、内部链接校验、验收收尾）。
 - 分步：
   - ✅ **1A 分类清单定稿**：已确定 12 个一级行业与 48 个细分，更新 `data/taxonomy.yaml` 与 `docs/01-taxonomy.md`，命名与 alias 规则已复核。
   - ✅ **1B 批量脚手架**：已用 `new_industry.py --from-taxonomy` 生成 12 个行业与 48 个细分目录、双语 README、`_meta.yaml` 与 `entries/`，占位符已全部替换，`validate.py` 通过。
   - ✅ **1C 内部链接校验**：`validate.py` 已校验仓库内 Markdown 相对链接、图片及引用式定义的目标存在性，跳过外部链接、页内锚点、行内代码与代码块；已补单元测试。外部链接可达性仍留给阶段 3 的 `check_links.py`。
-  - **1D 验收与收尾**：全量运行校验、索引、站点构建与测试，并做干净克隆验证；同步 README、CHECKLIST 与本计划进度，提交后确认 CI 通过。
+  - ✅ **1D 验收与收尾**：全量运行校验、索引、站点构建与测试，并完成干净克隆验证；已同步 README、CHECKLIST 与本计划进度，提交后确认 CI 通过。
 - 完成 8–12 个一级行业 + 各自 2–4 个细分目录与双语 README。
 - 完成 `new_industry.py`、`new_entry.py`、`validate.py`、`build_index.py`。
 - 验收：一条命令可新建行业/条目；校验器能拦截缺失翻译状态、内部坏链接、重复 id；12 个行业目录与细分 README 齐全；CI 通过。

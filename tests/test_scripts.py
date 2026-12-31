@@ -133,6 +133,7 @@ class TestScaffoldAndEntry(ScriptTestCase):
                 expected_subindustries += 1
                 sub_dir = industry_dir / sub["id"]
                 self.assertTrue((sub_dir / "entries").is_dir())
+                self.assertTrue((sub_dir / "entries" / ".gitkeep").is_file())
                 for name in ("_meta.yaml", "README.md", "README.en.md"):
                     text = (sub_dir / name).read_text(encoding="utf-8")
                     self.assertNotIn("{{", text)

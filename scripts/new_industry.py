@@ -90,6 +90,12 @@ def _write_industry_files(directory: Path, rendered: dict[str, str]) -> None:
         (directory / name).write_text(text, encoding="utf-8")
 
 
+def _ensure_entries_directory(sub_dir: Path) -> None:
+    entries_dir = sub_dir / "entries"
+    entries_dir.mkdir(parents=True, exist_ok=True)
+    (entries_dir / ".gitkeep").touch()
+
+
 def _industry_block(
     industry_id: str,
     name_zh: str,
@@ -251,6 +257,7 @@ def _scaffold_from_taxonomy(
             if sub_dir.exists():
                 if not sub_dir.is_dir():
                     raise ValueError(f"细分路径不是目录：{sub_dir}")
+                _ensure_entries_directory(sub_dir)
                 skipped_subindustries += 1
                 continue
             rendered = _render_industry(
@@ -258,7 +265,7 @@ def _scaffold_from_taxonomy(
             )
             sub_dir.mkdir()
             _write_industry_files(sub_dir, rendered)
-            (sub_dir / "entries").mkdir()
+            _ensure_entries_directory(sub_dir)
             created_subindustries += 1
 
     return (
@@ -364,7 +371,7 @@ def main(argv: list[str] | None = None) -> int:
             )
             sub_dir.mkdir()
             _write_industry_files(sub_dir, rendered_sub)
-            (sub_dir / "entries").mkdir()
+            _ensure_entries_directory(sub_dir)
             taxonomy_path.write_text(new_text, encoding="utf-8")
 
             print(f"已创建细分目录：{sub_dir.relative_to(root).as_posix()}")
@@ -421,7 +428,7 @@ def main(argv: list[str] | None = None) -> int:
         _write_industry_files(industry_dir, rendered_industry)
         sub_dir.mkdir()
         _write_industry_files(sub_dir, rendered_sub)
-        (sub_dir / "entries").mkdir()
+        _ensure_entries_directory(sub_dir)
         taxonomy_path.write_text(new_text, encoding="utf-8")
 
         print(f"已创建行业目录：{industry_dir.relative_to(root).as_posix()}")
