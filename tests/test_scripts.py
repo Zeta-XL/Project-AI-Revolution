@@ -384,6 +384,45 @@ class TestValidationFailures(ScriptTestCase):
         result = self.run_script("validate.py")
         self.assertIn("校验通过", result.stdout)
 
+    def test_internal_links_ignore_blockquote_fenced_code(self) -> None:
+        (self.root / "README.md").write_text(
+            "# 项目\n\n"
+            "> ```\n"
+            "> [引用块代码中的链接](blockquote-missing.md)\n"
+            "> ````\n\n"
+            "[真实坏链接](real-missing.md)\n",
+            encoding="utf-8",
+        )
+        result = self.run_script("validate.py", expect=1)
+        self.assertNotIn("blockquote-missing.md", result.stdout)
+        self.assertIn("real-missing.md", result.stdout)
+
+    def test_internal_links_ignore_fence_shorter_than_opening(self) -> None:
+        (self.root / "README.md").write_text(
+            "# 项目\n\n"
+            "````markdown\n"
+            "```\n"
+            "[代码示例中的链接](fence-missing.md)\n"
+            "```\n"
+            "````\n\n"
+            "[真实坏链接](real-missing.md)\n",
+            encoding="utf-8",
+        )
+        result = self.run_script("validate.py", expect=1)
+        self.assertNotIn("fence-missing.md", result.stdout)
+        self.assertIn("real-missing.md", result.stdout)
+
+    def test_internal_links_ignore_multi_backtick_inline_code(self) -> None:
+        (self.root / "README.md").write_text(
+            "# 项目\n\n"
+            "``[行内代码中的链接](inline-missing.md)``\n\n"
+            "[真实坏链接](real-missing.md)\n",
+            encoding="utf-8",
+        )
+        result = self.run_script("validate.py", expect=1)
+        self.assertNotIn("inline-missing.md", result.stdout)
+        self.assertIn("real-missing.md", result.stdout)
+
 
 class TestIndexAndSite(ScriptTestCase):
     def setUp(self) -> None:

@@ -77,8 +77,79 @@ LINK_EXCLUDED_DIRS = {
 }
 LINK_TARGET_RE = re.compile(r"\]\(((?:[^()\n]|\([^()\n]*\))+)\)")
 REFERENCE_DEF_RE = re.compile(r"^\s{0,3}(?:>\s*)*\[[^\]\n]+\]:\s*(.+?)\s*$")
-FENCED_CODE_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
-INLINE_CODE_RE = re.compile(r"`[^`]*`")
+BLOCKQUOTE_MARKER_RE = re.compile(r"^ {0,3}> ?")
+FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+
+
+def _strip_blockquotes(line: str, limit: int | None = None) -> tuple[int, str]:
+    """Remove leading blockquote markers, optionally only up to *limit*."""
+    depth = 0
+    remaining = line
+    while limit is None or depth < limit:
+        match = BLOCKQUOTE_MARKER_RE.match(remaining)
+        if match is None:
+            break
+        depth += 1
+        remaining = remaining[match.end():]
+    return depth, remaining
+
+
+def _is_fence_opening(content: str) -> tuple[str, int] | None:
+    match = FENCE_RE.match(content)
+    if match is None:
+        return None
+    marker, info = match.groups()
+    # A backtick fence's info string may not contain a backtick.
+    if marker[0] == "`" and "`" in info:
+        return None
+    return marker[0], len(marker)
+
+
+def _is_fence_closing(content: str, fence_char: str, fence_len: int) -> bool:
+    match = FENCE_RE.match(content)
+    if match is None:
+        return False
+    marker, tail = match.groups()
+    return (
+        marker[0] == fence_char
+        and len(marker) >= fence_len
+        and not tail.strip()
+    )
+
+
+def _strip_inline_code(line: str) -> str:
+    """Remove backtick code spans, including multi-backtick spans."""
+    result: list[str] = []
+    index = 0
+    length = len(line)
+    while index < length:
+        if line[index] != "`":
+            result.append(line[index])
+            index += 1
+            continue
+        run_start = index
+        index += 1
+        while index < length and line[index] == "`":
+            index += 1
+        run_len = index - run_start
+        search = index
+        closing_end = -1
+        while search < length:
+            if line[search] != "`":
+                search += 1
+                continue
+            candidate_start = search
+            search += 1
+            while search < length and line[search] == "`":
+                search += 1
+            if search - candidate_start == run_len:
+                closing_end = search
+                break
+        if closing_end == -1:
+            result.append(line[run_start:index])
+            continue
+        index = closing_end
+    return "".join(result)
 
 
 def _checklist_statuses(meta: dict[str, Any]) -> dict[str, Any] | None:
@@ -191,20 +262,30 @@ class Validator:
 
             in_fence = False
             fence_char = ""
+            fence_len = 0
+            fence_quote_depth = 0
             for line_number, line in enumerate(text.splitlines(), 1):
-                fence = FENCED_CODE_RE.match(line)
-                if fence:
-                    marker = fence.group(1)
-                    if not in_fence:
-                        in_fence = True
-                        fence_char = marker[0]
-                    elif marker[0] == fence_char:
-                        in_fence = False
-                    continue
                 if in_fence:
+                    quote_depth, content = _strip_blockquotes(
+                        line, fence_quote_depth
+                    )
+                    if quote_depth < fence_quote_depth:
+                        # The blockquote containing the fence ended.
+                        in_fence = False
+                    else:
+                        if _is_fence_closing(content, fence_char, fence_len):
+                            in_fence = False
+                        continue
+
+                _, content = _strip_blockquotes(line)
+                opening = _is_fence_opening(content)
+                if opening is not None:
+                    fence_char, fence_len = opening
+                    fence_quote_depth = _strip_blockquotes(line)[0]
+                    in_fence = True
                     continue
 
-                visible = INLINE_CODE_RE.sub("", line)
+                visible = _strip_inline_code(line)
                 for match in LINK_TARGET_RE.finditer(visible):
                     self.validate_link_target(path, line_number, match.group(1))
                 reference = REFERENCE_DEF_RE.match(visible)
