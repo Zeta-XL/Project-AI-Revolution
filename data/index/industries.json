@@ -285,6 +285,405 @@
           "entry_count": 0
         }
       ]
+    },
+    {
+      "id": "agriculture",
+      "name": {
+        "zh": "农业",
+        "en": "Agriculture"
+      },
+      "status": "active",
+      "aliases": [],
+      "path": "industries/agriculture",
+      "entry_count": 0,
+      "subindustries": [
+        {
+          "id": "crop-production",
+          "name": {
+            "zh": "种植生产",
+            "en": "Crop Production"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/agriculture/crop-production",
+          "entry_count": 0
+        },
+        {
+          "id": "livestock-aquaculture",
+          "name": {
+            "zh": "畜牧与水产",
+            "en": "Livestock & Aquaculture"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/agriculture/livestock-aquaculture",
+          "entry_count": 0
+        },
+        {
+          "id": "farm-machinery",
+          "name": {
+            "zh": "农机装备",
+            "en": "Farm Machinery"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/agriculture/farm-machinery",
+          "entry_count": 0
+        },
+        {
+          "id": "agri-food-supply-chain",
+          "name": {
+            "zh": "农产品供应链",
+            "en": "Agri-Food Supply Chain"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/agriculture/agri-food-supply-chain",
+          "entry_count": 0
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "name": {
+        "zh": "能源",
+        "en": "Energy"
+      },
+      "status": "active",
+      "aliases": [],
+      "path": "industries/energy",
+      "entry_count": 0,
+      "subindustries": [
+        {
+          "id": "power-generation",
+          "name": {
+            "zh": "发电",
+            "en": "Power Generation"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/energy/power-generation",
+          "entry_count": 0
+        },
+        {
+          "id": "grid-utilities",
+          "name": {
+            "zh": "电网与公用事业",
+            "en": "Grid & Utilities"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/energy/grid-utilities",
+          "entry_count": 0
+        },
+        {
+          "id": "oil-gas",
+          "name": {
+            "zh": "石油与天然气",
+            "en": "Oil & Gas"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/energy/oil-gas",
+          "entry_count": 0
+        },
+        {
+          "id": "energy-storage",
+          "name": {
+            "zh": "储能",
+            "en": "Energy Storage"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/energy/energy-storage",
+          "entry_count": 0
+        }
+      ]
+    },
+    {
+      "id": "construction-real-estate",
+      "name": {
+        "zh": "建筑与地产",
+        "en": "Construction & Real Estate"
+      },
+      "status": "active",
+      "aliases": [],
+      "path": "industries/construction-real-estate",
+      "entry_count": 0,
+      "subindustries": [
+        {
+          "id": "architecture-design",
+          "name": {
+            "zh": "建筑与设计",
+            "en": "Architecture & Design"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/construction-real-estate/architecture-design",
+          "entry_count": 0
+        },
+        {
+          "id": "construction-engineering",
+          "name": {
+            "zh": "施工与工程",
+            "en": "Construction & Engineering"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/construction-real-estate/construction-engineering",
+          "entry_count": 0
+        },
+        {
+          "id": "property-management",
+          "name": {
+            "zh": "物业管理",
+            "en": "Property Management"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/construction-real-estate/property-management",
+          "entry_count": 0
+        },
+        {
+          "id": "real-estate",
+          "name": {
+            "zh": "房地产交易与开发",
+            "en": "Real Estate"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/construction-real-estate/real-estate",
+          "entry_count": 0
+        }
+      ]
+    },
+    {
+      "id": "transportation-logistics",
+      "name": {
+        "zh": "交通物流",
+        "en": "Transportation & Logistics"
+      },
+      "status": "active",
+      "aliases": [],
+      "path": "industries/transportation-logistics",
+      "entry_count": 0,
+      "subindustries": [
+        {
+          "id": "road-freight",
+          "name": {
+            "zh": "道路货运",
+            "en": "Road Freight"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/transportation-logistics/road-freight",
+          "entry_count": 0
+        },
+        {
+          "id": "rail-transit",
+          "name": {
+            "zh": "铁路运输",
+            "en": "Rail Transit"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/transportation-logistics/rail-transit",
+          "entry_count": 0
+        },
+        {
+          "id": "aviation",
+          "name": {
+            "zh": "航空运输",
+            "en": "Aviation"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/transportation-logistics/aviation",
+          "entry_count": 0
+        },
+        {
+          "id": "logistics-warehousing",
+          "name": {
+            "zh": "物流与仓储",
+            "en": "Logistics & Warehousing"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/transportation-logistics/logistics-warehousing",
+          "entry_count": 0
+        }
+      ]
+    },
+    {
+      "id": "retail-ecommerce",
+      "name": {
+        "zh": "零售电商",
+        "en": "Retail & E-commerce"
+      },
+      "status": "active",
+      "aliases": [],
+      "path": "industries/retail-ecommerce",
+      "entry_count": 0,
+      "subindustries": [
+        {
+          "id": "ecommerce-platforms",
+          "name": {
+            "zh": "电商平台",
+            "en": "E-commerce Platforms"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/retail-ecommerce/ecommerce-platforms",
+          "entry_count": 0
+        },
+        {
+          "id": "physical-retail",
+          "name": {
+            "zh": "实体零售",
+            "en": "Physical Retail"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/retail-ecommerce/physical-retail",
+          "entry_count": 0
+        },
+        {
+          "id": "consumer-brands",
+          "name": {
+            "zh": "消费品牌",
+            "en": "Consumer Brands"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/retail-ecommerce/consumer-brands",
+          "entry_count": 0
+        },
+        {
+          "id": "retail-fulfillment",
+          "name": {
+            "zh": "零售履约",
+            "en": "Retail Fulfillment"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/retail-ecommerce/retail-fulfillment",
+          "entry_count": 0
+        }
+      ]
+    },
+    {
+      "id": "media-entertainment",
+      "name": {
+        "zh": "媒体娱乐",
+        "en": "Media & Entertainment"
+      },
+      "status": "active",
+      "aliases": [],
+      "path": "industries/media-entertainment",
+      "entry_count": 0,
+      "subindustries": [
+        {
+          "id": "news-publishing",
+          "name": {
+            "zh": "新闻与出版",
+            "en": "News & Publishing"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/media-entertainment/news-publishing",
+          "entry_count": 0
+        },
+        {
+          "id": "audio-visual",
+          "name": {
+            "zh": "影视与音视频",
+            "en": "Film & Audio-Visual"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/media-entertainment/audio-visual",
+          "entry_count": 0
+        },
+        {
+          "id": "gaming",
+          "name": {
+            "zh": "游戏",
+            "en": "Gaming"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/media-entertainment/gaming",
+          "entry_count": 0
+        },
+        {
+          "id": "advertising-marketing",
+          "name": {
+            "zh": "广告与营销",
+            "en": "Advertising & Marketing"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/media-entertainment/advertising-marketing",
+          "entry_count": 0
+        }
+      ]
+    },
+    {
+      "id": "legal-compliance",
+      "name": {
+        "zh": "法律与合规",
+        "en": "Legal & Compliance"
+      },
+      "status": "active",
+      "aliases": [],
+      "path": "industries/legal-compliance",
+      "entry_count": 0,
+      "subindustries": [
+        {
+          "id": "legal-services",
+          "name": {
+            "zh": "法律服务",
+            "en": "Legal Services"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/legal-compliance/legal-services",
+          "entry_count": 0
+        },
+        {
+          "id": "dispute-resolution",
+          "name": {
+            "zh": "争议解决",
+            "en": "Dispute Resolution"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/legal-compliance/dispute-resolution",
+          "entry_count": 0
+        },
+        {
+          "id": "compliance",
+          "name": {
+            "zh": "合规与监管",
+            "en": "Compliance & Regulation"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/legal-compliance/compliance",
+          "entry_count": 0
+        },
+        {
+          "id": "intellectual-property",
+          "name": {
+            "zh": "知识产权",
+            "en": "Intellectual Property"
+          },
+          "status": "active",
+          "aliases": [],
+          "path": "industries/legal-compliance/intellectual-property",
+          "entry_count": 0
+        }
+      ]
     }
   ]
 }

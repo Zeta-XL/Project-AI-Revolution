@@ -1,6 +1,6 @@
 # 行业分类与命名规则
 
-> 版本：v0.1（2026-12-31）
+> 版本：v0.2（2026-12-31）
 > 许可证：MITNC-1.1（见 [LICENSE](../LICENSE)）
 > 单一事实来源：[data/taxonomy.yaml](../data/taxonomy.yaml)
 > 配套：[实施计划](00-plan.md) 第 2–3 节、[革命判定标准](07-revolution-criteria.md)
@@ -54,7 +54,7 @@
 - slug 启用后不复用；即使原分类废弃，也不能把旧 slug 重新分配给新分类。
 - 细分 id 在同一行业下唯一；行业 id 在顶层唯一。建议两者都不与其他行业或细分重名，便于检索。
 
-## 4. 首批分类（2026-12-31）
+## 4. 阶段 1A 分类（2026-12-31）
 
 | 行业 id | 中文 | English | 细分 id（中文 / English） |
 |---|---|---|---|
@@ -63,11 +63,18 @@
 | `education` | 教育 | Education | `k12-basic`（基础教育 / K-12 Education）、`higher-education`（高等教育 / Higher Education）、`vocational-training`（职业与技能培训 / Vocational & Skills Training）、`assessment-tutoring`（考试评估与辅导 / Assessment & Tutoring） |
 | `manufacturing` | 制造 | Manufacturing | `production-operations`（生产运营 / Production Operations）、`quality-inspection`（质量检测 / Quality Inspection）、`industrial-maintenance`（设备维护 / Industrial Maintenance）、`supply-chain`（供应链协同 / Supply Chain） |
 | `software-it-services` | 软件与 IT 服务 | Software & IT Services | `software-development`（软件开发 / Software Development）、`cloud-infrastructure`（云与基础设施 / Cloud & Infrastructure）、`cybersecurity`（网络安全 / Cybersecurity）、`it-services`（IT 咨询与服务 / IT Consulting & Services） |
+| `agriculture` | 农业 | Agriculture | `crop-production`（种植生产 / Crop Production）、`livestock-aquaculture`（畜牧与水产 / Livestock & Aquaculture）、`farm-machinery`（农机装备 / Farm Machinery）、`agri-food-supply-chain`（农产品供应链 / Agri-Food Supply Chain） |
+| `energy` | 能源 | Energy | `power-generation`（发电 / Power Generation）、`grid-utilities`（电网与公用事业 / Grid & Utilities）、`oil-gas`（石油与天然气 / Oil & Gas）、`energy-storage`（储能 / Energy Storage） |
+| `construction-real-estate` | 建筑与地产 | Construction & Real Estate | `architecture-design`（建筑与设计 / Architecture & Design）、`construction-engineering`（施工与工程 / Construction & Engineering）、`property-management`（物业管理 / Property Management）、`real-estate`（房地产交易与开发 / Real Estate） |
+| `transportation-logistics` | 交通物流 | Transportation & Logistics | `road-freight`（道路货运 / Road Freight）、`rail-transit`（铁路运输 / Rail Transit）、`aviation`（航空运输 / Aviation）、`logistics-warehousing`（物流与仓储 / Logistics & Warehousing） |
+| `retail-ecommerce` | 零售电商 | Retail & E-commerce | `ecommerce-platforms`（电商平台 / E-commerce Platforms）、`physical-retail`（实体零售 / Physical Retail）、`consumer-brands`（消费品牌 / Consumer Brands）、`retail-fulfillment`（零售履约 / Retail Fulfillment） |
+| `media-entertainment` | 媒体娱乐 | Media & Entertainment | `news-publishing`（新闻与出版 / News & Publishing）、`audio-visual`（影视与音视频 / Film & Audio-Visual）、`gaming`（游戏 / Gaming）、`advertising-marketing`（广告与营销 / Advertising & Marketing） |
+| `legal-compliance` | 法律与合规 | Legal & Compliance | `legal-services`（法律服务 / Legal Services）、`dispute-resolution`（争议解决 / Dispute Resolution）、`compliance`（合规与监管 / Compliance & Regulation）、`intellectual-property`（知识产权 / Intellectual Property） |
 
 说明：
 
-- 上述 5 个行业为首批启用范围，对应实施计划的优先行业；其余 9 个候选行业在后续批次补充。
-- `docs/00-plan.md` 中“首批优先行业”的顺序与本表保持一致。
+- 阶段 1A 将首批启用范围扩展为 12 个一级行业、48 个细分，均处于 `active` 状态。
+- 实施计划候选清单中的“政务与公共部门（government-public-sector）”和“人力资源与职场（hr-workplace）”暂留后续批次，不在本次 12 个行业内。
 
 ## 5. 新增、改名与废弃流程
 

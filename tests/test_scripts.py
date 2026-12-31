@@ -325,8 +325,14 @@ class TestIndexAndSite(ScriptTestCase):
                 encoding="utf-8"
             )
         )
+        taxonomy = yaml.safe_load(
+            (self.root / "data" / "taxonomy.yaml").read_text(encoding="utf-8")
+        )
         self.assertEqual(entries["entries"], [])
-        self.assertEqual(len(industries["industries"]), 5)
+        self.assertEqual(
+            len(industries["industries"]),
+            len(taxonomy["industries"]),
+        )
         self.assertTrue(
             (self.root / "data" / "index" / "search.zh.json").is_file()
         )

@@ -110,3 +110,157 @@ industries:
         name_zh: IT 咨询与服务
         name_en: IT Consulting & Services
         status: active
+
+  - id: agriculture
+    name_zh: 农业
+    name_en: Agriculture
+    status: active
+    subindustries:
+      - id: crop-production
+        name_zh: 种植生产
+        name_en: Crop Production
+        status: active
+      - id: livestock-aquaculture
+        name_zh: 畜牧与水产
+        name_en: Livestock & Aquaculture
+        status: active
+      - id: farm-machinery
+        name_zh: 农机装备
+        name_en: Farm Machinery
+        status: active
+      - id: agri-food-supply-chain
+        name_zh: 农产品供应链
+        name_en: Agri-Food Supply Chain
+        status: active
+
+  - id: energy
+    name_zh: 能源
+    name_en: Energy
+    status: active
+    subindustries:
+      - id: power-generation
+        name_zh: 发电
+        name_en: Power Generation
+        status: active
+      - id: grid-utilities
+        name_zh: 电网与公用事业
+        name_en: Grid & Utilities
+        status: active
+      - id: oil-gas
+        name_zh: 石油与天然气
+        name_en: Oil & Gas
+        status: active
+      - id: energy-storage
+        name_zh: 储能
+        name_en: Energy Storage
+        status: active
+
+  - id: construction-real-estate
+    name_zh: 建筑与地产
+    name_en: Construction & Real Estate
+    status: active
+    subindustries:
+      - id: architecture-design
+        name_zh: 建筑与设计
+        name_en: Architecture & Design
+        status: active
+      - id: construction-engineering
+        name_zh: 施工与工程
+        name_en: Construction & Engineering
+        status: active
+      - id: property-management
+        name_zh: 物业管理
+        name_en: Property Management
+        status: active
+      - id: real-estate
+        name_zh: 房地产交易与开发
+        name_en: Real Estate
+        status: active
+
+  - id: transportation-logistics
+    name_zh: 交通物流
+    name_en: Transportation & Logistics
+    status: active
+    subindustries:
+      - id: road-freight
+        name_zh: 道路货运
+        name_en: Road Freight
+        status: active
+      - id: rail-transit
+        name_zh: 铁路运输
+        name_en: Rail Transit
+        status: active
+      - id: aviation
+        name_zh: 航空运输
+        name_en: Aviation
+        status: active
+      - id: logistics-warehousing
+        name_zh: 物流与仓储
+        name_en: Logistics & Warehousing
+        status: active
+
+  - id: retail-ecommerce
+    name_zh: 零售电商
+    name_en: Retail & E-commerce
+    status: active
+    subindustries:
+      - id: ecommerce-platforms
+        name_zh: 电商平台
+        name_en: E-commerce Platforms
+        status: active
+      - id: physical-retail
+        name_zh: 实体零售
+        name_en: Physical Retail
+        status: active
+      - id: consumer-brands
+        name_zh: 消费品牌
+        name_en: Consumer Brands
+        status: active
+      - id: retail-fulfillment
+        name_zh: 零售履约
+        name_en: Retail Fulfillment
+        status: active
+
+  - id: media-entertainment
+    name_zh: 媒体娱乐
+    name_en: Media & Entertainment
+    status: active
+    subindustries:
+      - id: news-publishing
+        name_zh: 新闻与出版
+        name_en: News & Publishing
+        status: active
+      - id: audio-visual
+        name_zh: 影视与音视频
+        name_en: Film & Audio-Visual
+        status: active
+      - id: gaming
+        name_zh: 游戏
+        name_en: Gaming
+        status: active
+      - id: advertising-marketing
+        name_zh: 广告与营销
+        name_en: Advertising & Marketing
+        status: active
+
+  - id: legal-compliance
+    name_zh: 法律与合规
+    name_en: Legal & Compliance
+    status: active
+    subindustries:
+      - id: legal-services
+        name_zh: 法律服务
+        name_en: Legal Services
+        status: active
+      - id: dispute-resolution
+        name_zh: 争议解决
+        name_en: Dispute Resolution
+        status: active
+      - id: compliance
+        name_zh: 合规与监管
+        name_en: Compliance & Regulation
+        status: active
+      - id: intellectual-property
+        name_zh: 知识产权
+        name_en: Intellectual Property
+        status: active
