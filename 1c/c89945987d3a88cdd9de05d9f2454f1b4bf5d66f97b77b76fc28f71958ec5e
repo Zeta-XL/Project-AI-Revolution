@@ -1,0 +1,24 @@
+CHECKLIST.md
+  h_dc18810fc2cb16 11,15
+README.md
+  h_dc18810fc2cb16 18,90
+docs/00-plan.md
+  h_dc18810fc2cb16 219,224
+  h_dc18810fc2cb16 81
+scripts/new_industry.py
+  h_dc18810fc2cb16 268,374,431
+  h_dc18810fc2cb16 93-98,260
+tests/test_scripts.py
+  h_dc18810fc2cb16 136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1cc89945987d3a88cdd9de05d9f2454f1b4bf5d66f97b77b76fc28f71958ec5e",
+  "prompts": {},
+  "humans": {
+    "h_dc18810fc2cb16": {
+      "author": "Zeta-XL <fengzhixinlei@Foxmail.com>"
+    }
+  }
+}
