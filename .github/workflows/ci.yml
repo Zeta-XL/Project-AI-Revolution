@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Validate content
+        run: python scripts/validate.py --strict
+
+      - name: Build indexes
+        run: python scripts/build_index.py
+
+      - name: Check committed indexes
+        run: |
+          if [ -n "$(git status --porcelain -- data/index)" ]; then
+            git status --short -- data/index
+            echo "::error::data/index 不是最新，请运行 python scripts/build_index.py 并提交生成结果"
+            exit 1
+          fi
+
+      - name: Build bilingual site
+        run: python scripts/build_site.py
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v

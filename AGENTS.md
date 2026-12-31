@@ -13,6 +13,7 @@ Project-AI-Revolution 持续记录 AI 给各行各业带来的变革，按「行
 | [docs/00-plan.md](docs/00-plan.md) | 实施计划、目录规范、字段模型、里程碑 |
 | [docs/01-taxonomy.md](docs/01-taxonomy.md) | 行业分类、命名规则与新增/改名流程 |
 | [docs/02-entry-schema.md](docs/02-entry-schema.md) | 条目字段、来源子字段、状态流转与模板占位符 |
+| [docs/03-contributing.md](docs/03-contributing.md) | 撰稿、校验、PR、评审与 AI 协作流程 |
 | [docs/06-sources.md](docs/06-sources.md) | 信息来源分级、采集渠道与引用要求 |
 | [docs/07-revolution-criteria.md](docs/07-revolution-criteria.md) | 革命判定标准、五项门槛与阶段/归因/结果方向字段 |
 | [CHECKLIST.md](CHECKLIST.md) | 新增行业/条目、翻译、校验、发布的工作清单 |
@@ -31,7 +32,7 @@ Project-AI-Revolution 持续记录 AI 给各行各业带来的变革，按「行
 
 ## 硬性规则
 
-1. **先读再改**：动手前确认 [docs/00-plan.md](docs/00-plan.md) 与 [CHECKLIST.md](CHECKLIST.md) 的对应要求。
+1. **先读再改**：动手前确认 [docs/00-plan.md](docs/00-plan.md)、[docs/03-contributing.md](docs/03-contributing.md) 与 [CHECKLIST.md](CHECKLIST.md) 的对应要求。
 2. **双语配对**：中文主稿 `foo.md`，英文译稿 `foo.en.md`；英文缺失时 frontmatter 必须标 `translation_status: pending`，不得静默缺失。
 3. **字段完整**：条目 frontmatter 必填字段与来源子字段见 `docs/02-entry-schema.md`；革命判定字段（含 `attribution`、`valence`、`negative_impacts`）与门槛见 `docs/07-revolution-criteria.md`；来源（`sources`）必须可访问并附发布日期。
 4. **分类单一来源**：新增或调整行业/细分必须同步 `data/taxonomy.yaml`，命名一律小写英文 kebab-case，不改旧 slug（用 `aliases`）。

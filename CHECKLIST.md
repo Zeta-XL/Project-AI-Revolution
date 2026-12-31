@@ -1,11 +1,11 @@
 # CHECKLIST — 工作流程备忘
 
-> 配套说明：[AGENTS.md](AGENTS.md)（入口与硬性规则）、[docs/00-plan.md](docs/00-plan.md)（详细规范）、[docs/02-entry-schema.md](docs/02-entry-schema.md)（字段与模板）。
+> 配套说明：[AGENTS.md](AGENTS.md)（入口与硬性规则）、[docs/00-plan.md](docs/00-plan.md)（详细规范）、[docs/02-entry-schema.md](docs/02-entry-schema.md)（字段与模板）、[docs/03-contributing.md](docs/03-contributing.md)（流程与评审）。
 > 脚本已提供时优先用 `python scripts/...` 自动校验；未提供或尚未落地的部分按本清单人工核对。
 
 ## 0. 开始前
 
-- [ ] 已读 `docs/00-plan.md`、`docs/01-taxonomy.md`、`docs/02-entry-schema.md`、`docs/07-revolution-criteria.md` 与 `AGENTS.md`
+- [ ] 已读 `docs/00-plan.md`、`docs/01-taxonomy.md`、`docs/02-entry-schema.md`、`docs/03-contributing.md`、`docs/07-revolution-criteria.md` 与 `AGENTS.md`
 - [ ] 已确认本次改动属于哪个行业/细分（查 `data/taxonomy.yaml`）
 - [ ] 已确认内容类型：`overview | event | analysis | dataset | tool`
 - [ ] 已确认不会搬运第三方全文或未授权数据
@@ -67,7 +67,9 @@
 - [ ] `python -m unittest discover -s tests -v` 通过
 - [ ] 未提交 `site/`、临时文件、密钥、隐私数据
 - [ ] commit 信息用中文说明改动目的
+- [ ] 使用 `.github/pull_request_template.md` 完成 PR 检查清单
 - [ ] PR 描述中列出：改动条目、来源、双语状态、未执行校验的原因（如有）
+- [ ] 确认 CI（`.github/workflows/ci.yml`）全部通过后再合并
 
 ## 7. 评审 / 合并
 

@@ -178,13 +178,13 @@ sources:
 | `scripts/build_site.py` | 调用 MkDocs 构建双语站点并做严格模式检查 | ✅ |
 | `scripts/tts.py` | 可选：生成中/英音频（如果“语音”指音频朗读） | 可选阶段 |
 
-0C/0D 已落地 `scripts/new_industry.py`、`scripts/new_entry.py`、`scripts/validate.py`、`scripts/common.py`、`scripts/build_index.py`、`scripts/build_site.py`、`tests/test_scripts.py`、`mkdocs.yml` 与 `requirements.txt`；生成的 `data/index/` 随仓库提交，命令示例见 [README.md](../README.md)。
+0C–0E 已落地 `scripts/new_industry.py`、`scripts/new_entry.py`、`scripts/validate.py`、`scripts/common.py`、`scripts/build_index.py`、`scripts/build_site.py`、`tests/test_scripts.py`、`mkdocs.yml`、`requirements.txt`、`.github/workflows/ci.yml` 与 PR 模板；生成的 `data/index/` 随仓库提交，命令示例见 [README.md](../README.md)。
 
 **CI（`.github/workflows/ci.yml`）**
 
 - 触发：push / pull_request。
-- 步骤：安装依赖 → `validate.py` → `build_index.py` → `build_site.py`（内部运行 `mkdocs build --strict`）。
-- PR 模板含检查清单：双语配对、来源、许可、无全文转载。
+- 步骤：安装依赖 → `validate.py --strict` → `build_index.py` → 检查 `data/index/` 已提交 → `build_site.py`（内部运行 `mkdocs build --strict`）→ 单元测试。
+- PR 模板（`.github/pull_request_template.md`）含检查清单：双语配对、来源、许可、无全文转载、AI 标注与本地校验。
 
 ## 6. 站点与检索
 
@@ -209,7 +209,7 @@ sources:
 ### 阶段 0：地基（0.5 天）
 
 - 落地 `docs/` 规范、`data/taxonomy.yaml` 初稿、`templates/`、`scripts/` 最小可用版本、CI。
-- 进展：0A 分类底座、0B 模板与字段规范、0C 最小脚本、0D 索引与站点骨架已落地；待完成 0E CI 与流程文档。
+- 进展：0A 分类底座、0B 模板与字段规范、0C 最小脚本、0D 索引与站点骨架、0E CI 与流程文档已落地。
 - 验收：干净克隆后 `validate.py`、`build_index.py`、站点构建均通过（空库也通过）。
 
 ### 阶段 1：分类与脚手架（第 1 周）
@@ -226,8 +226,8 @@ sources:
 
 ### 阶段 3：自动化与治理（第 3–4 周）
 
-- 增加 `check_links.py`、PR/Issue 模板、月度回顾流程；评估 `translate.py`。
-- 建立术语表与贡献指南；发布内容质量指标（双语同步率、来源覆盖率、过时条目数）。
+- 增加 `check_links.py`、Issue 模板、月度回顾流程；评估 `translate.py`。
+- 完善贡献指南与术语表；发布内容质量指标（双语同步率、来源覆盖率、过时条目数）。
 
 ### 阶段 4：持续运营（第 2 个月起）
 
