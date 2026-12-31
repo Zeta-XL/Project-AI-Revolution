@@ -120,7 +120,7 @@ translation: zh-en            # 可选：none | zh-en
 translation_status: synced    # synced | pending | machine-draft | review
 date: 2026-12-31
 updated: 2026-12-31
-industry: healthcare
+industry: healthcare-pharma
 subindustry: diagnostics
 type: event                   # event | analysis | overview | dataset | tool
 status: published             # draft | review | published
@@ -143,15 +143,19 @@ tags: [ai, triage]
 summary: 一句话摘要
 sources:
   - title: 来源标题
+    publisher: 来源机构
+    type: official
     url: https://example.com/source
     published: 2026-12-30
     accessed: 2026-12-31
+    archive: https://web.archive.org/...
 ```
 
 **写作规范**
 
 - 事件正文固定段落：发生了什么 / 为什么重要 / 谁受影响 / 证据与来源 / 不确定性或反方观点。
 - 每个事实性结论至少 1 个可访问来源；转载只做短引用并注明出处，不复制全文。
+- 字段明细、`sources` 子字段、模板占位符与校验要求见 [docs/02-entry-schema.md](02-entry-schema.md)；模板位于 `templates/industry/` 与 `templates/entry/`。
 - 革命判定字段（`stage`、`scope`、`attribution`、`revolution_dims`、`evidence_checklist` 等）的含义、门槛与填写要求见 [docs/07-revolution-criteria.md](07-revolution-criteria.md)。
 - 翻译前先维护 `docs/05-glossary.md`；专有名词、数字、日期、单位不得在翻译中改变含义。
 - AI 生成的草稿/译文必须标注 `translation: machine-draft`，经人工确认后才可改为 `synced`。

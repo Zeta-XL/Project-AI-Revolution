@@ -1,11 +1,11 @@
 # CHECKLIST — 工作流程备忘
 
-> 配套说明：[AGENTS.md](AGENTS.md)（入口与硬性规则）、[docs/00-plan.md](docs/00-plan.md)（详细规范）。
+> 配套说明：[AGENTS.md](AGENTS.md)（入口与硬性规则）、[docs/00-plan.md](docs/00-plan.md)（详细规范）、[docs/02-entry-schema.md](docs/02-entry-schema.md)（字段与模板）。
 > 脚本落地后优先用 `python scripts/...` 自动校验；未落地时按本清单人工核对。
 
 ## 0. 开始前
 
-- [ ] 已读 `docs/00-plan.md`、`docs/01-taxonomy.md`、`docs/07-revolution-criteria.md` 与 `AGENTS.md`
+- [ ] 已读 `docs/00-plan.md`、`docs/01-taxonomy.md`、`docs/02-entry-schema.md`、`docs/07-revolution-criteria.md` 与 `AGENTS.md`
 - [ ] 已确认本次改动属于哪个行业/细分（查 `data/taxonomy.yaml`）
 - [ ] 已确认内容类型：`overview | event | analysis | dataset | tool`
 - [ ] 已确认不会搬运第三方全文或未授权数据
@@ -22,7 +22,8 @@
 
 - [ ] 先定条目 slug：`<YYYY-MM-DD>-<slug>.md`，小写 kebab-case
 - [ ] 使用 `python scripts/new_entry.py ...` 或复制 `templates/entry/`
-- [ ] frontmatter 必填：`id / title / lang / translation_status / date / updated / industry / subindustry / type / status / impact / confidence / stage / scope / attribution / evidence_checklist / counterevidence / distribution_impact / evidence_notes / tags / summary / sources`
+- [ ] 字段明细、来源子字段与模板占位符按 `docs/02-entry-schema.md` 核对
+- [ ] frontmatter 必填：`id / title / lang / translation / translation_status / date / updated / industry / subindustry / type / status / impact / confidence / stage / scope / attribution / evidence_checklist / counterevidence / distribution_impact / evidence_notes / tags / summary / sources`
 - [ ] `stage: revolution` 时 `revolution_dims` 至少一项
 - [ ] 正文段落齐全：发生了什么 / 为什么重要 / 谁受影响 / 证据与来源 / 不确定性或反方观点
 - [ ] 每个事实性结论至少 1 个可访问来源，附 `published` 与 `accessed`

@@ -46,7 +46,7 @@ Project-AI-Revolution/
 ## 快速开始
 
 1. 先读 [AGENTS.md](AGENTS.md)（规则）与 [CHECKLIST.md](CHECKLIST.md)（流程）。
-2. 了解数据模型与字段：[docs/00-plan.md](docs/00-plan.md)。
+2. 了解数据模型与字段：[docs/00-plan.md](docs/00-plan.md) 与 [docs/02-entry-schema.md](docs/02-entry-schema.md)。
 3. 收集与核实来源：[docs/06-sources.md](docs/06-sources.md)。
 4. 判断一项变化是否构成革命：[docs/07-revolution-criteria.md](docs/07-revolution-criteria.md)。
 5. 脚手架脚本落地后，使用 `scripts/new_entry.py` 等命令创建条目并运行 `scripts/validate.py` 校验。
@@ -59,6 +59,7 @@ Project-AI-Revolution/
 | [CHECKLIST.md](CHECKLIST.md) | 新增行业/条目、翻译、评审、发布的工作清单 |
 | [docs/00-plan.md](docs/00-plan.md) | 实施计划、目录规范、字段模型、里程碑 |
 | [docs/01-taxonomy.md](docs/01-taxonomy.md) | 行业分类、命名规则与新增/改名流程 |
+| [docs/02-entry-schema.md](docs/02-entry-schema.md) | 条目 frontmatter 字段、来源子字段、状态与模板占位符 |
 | [docs/06-sources.md](docs/06-sources.md) | 信息来源分级、采集渠道与取证规范 |
 | [docs/07-revolution-criteria.md](docs/07-revolution-criteria.md) | 革命判定标准、五项门槛与阶段/归因字段 |
 | [LICENSE](LICENSE) | MITNC-1.1 许可全文 |
@@ -86,6 +87,6 @@ Project-AI-Revolution tracks how AI is transforming real industries. Content is 
 - **Evidence-based**: key claims require primary sources (official announcements, regulations, papers, statistics) or two independent high-quality sources.
 - **Transparent AI assistance**: AI-generated drafts/translations are labeled and reviewed by humans before publishing.
 
-Start with [AGENTS.md](AGENTS.md), [CHECKLIST.md](CHECKLIST.md), [docs/00-plan.md](docs/00-plan.md), [docs/06-sources.md](docs/06-sources.md), and [docs/07-revolution-criteria.md](docs/07-revolution-criteria.md).
+Start with [AGENTS.md](AGENTS.md), [CHECKLIST.md](CHECKLIST.md), [docs/00-plan.md](docs/00-plan.md), [docs/02-entry-schema.md](docs/02-entry-schema.md), [docs/06-sources.md](docs/06-sources.md), and [docs/07-revolution-criteria.md](docs/07-revolution-criteria.md).
 
 Licensed under MITNC-1.1. See [LICENSE](LICENSE).
