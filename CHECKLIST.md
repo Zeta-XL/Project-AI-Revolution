@@ -3,6 +3,13 @@
 > 配套说明：[AGENTS.md](AGENTS.md)（入口与硬性规则）、[docs/00-plan.md](docs/00-plan.md)（详细规范）、[docs/02-entry-schema.md](docs/02-entry-schema.md)（字段与模板）、[docs/03-contributing.md](docs/03-contributing.md)（流程与评审）。
 > 脚本已提供时优先用 `python scripts/...` 自动校验；未提供或尚未落地的部分按本清单人工核对。
 
+## 当前进度
+
+> 更新日期：2026-12-31
+
+- [x] **阶段 0（地基）已完成**：0A 分类表、0B 字段规范与模板、0C 最小脚本、0D 索引与站点骨架、0E CI 与贡献流程均已落地；真实 CI 已通过。
+- [ ] **阶段 1（分类与脚手架）待开始**：补齐 8–12 个一级行业及各自 2–4 个细分目录，并生成双语 README。
+
 ## 0. 开始前
 
 - [ ] 已读 `docs/00-plan.md`、`docs/01-taxonomy.md`、`docs/02-entry-schema.md`、`docs/03-contributing.md`、`docs/07-revolution-criteria.md` 与 `AGENTS.md`
