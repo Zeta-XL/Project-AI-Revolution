@@ -1,0 +1,38 @@
+.gitignore
+  h_dc18810fc2cb16 1-5
+AGENTS.md
+  h_dc18810fc2cb16 47,50,52,55
+CHECKLIST.md
+  h_dc18810fc2cb16 4,16,61
+README.md
+  h_dc18810fc2cb16 52-65
+docs/00-plan.md
+  h_dc18810fc2cb16 179-180
+docs/01-taxonomy.md
+  h_dc18810fc2cb16 78-79,82,84
+docs/02-entry-schema.md
+  h_dc18810fc2cb16 137,197,206,210
+requirements.txt
+  h_dc18810fc2cb16 1-2
+scripts/common.py
+  h_dc18810fc2cb16 1-238
+scripts/new_entry.py
+  h_dc18810fc2cb16 1-199
+scripts/new_industry.py
+  h_dc18810fc2cb16 1-326
+scripts/validate.py
+  h_dc18810fc2cb16 1-683
+tests/test_scripts.py
+  h_dc18810fc2cb16 1-265
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "336410e3370ed5d7ee8762342bc28e86b54d299af9f3f632195303362f99ef83",
+  "prompts": {},
+  "humans": {
+    "h_dc18810fc2cb16": {
+      "author": "Zeta-XL <fengzhixinlei@Foxmail.com>"
+    }
+  }
+}
