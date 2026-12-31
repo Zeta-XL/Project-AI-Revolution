@@ -11,6 +11,7 @@ Project-AI-Revolution 持续记录 AI 给各行各业带来的变革，按「行
 | 文档 | 用途 |
 |---|---|
 | [docs/00-plan.md](docs/00-plan.md) | 实施计划、目录规范、字段模型、里程碑 |
+| [docs/01-taxonomy.md](docs/01-taxonomy.md) | 行业分类、命名规则与新增/改名流程 |
 | [docs/06-sources.md](docs/06-sources.md) | 信息来源分级、采集渠道与引用要求 |
 | [docs/07-revolution-criteria.md](docs/07-revolution-criteria.md) | 革命判定标准、五项门槛与阶段/归因字段 |
 | [CHECKLIST.md](CHECKLIST.md) | 新增行业/条目、翻译、校验、发布的工作清单 |

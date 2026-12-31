@@ -1,0 +1,112 @@
+# 行业分类唯一事实来源（single source of truth）
+# 命名规则见 docs/01-taxonomy.md；旧 slug 只能通过 aliases 保留，不得复用。
+industries:
+  - id: healthcare-pharma
+    name_zh: 医疗健康
+    name_en: Healthcare & Pharma
+    status: active
+    subindustries:
+      - id: diagnostics
+        name_zh: 诊断与影像
+        name_en: Diagnostics & Imaging
+        status: active
+      - id: drug-discovery
+        name_zh: 药物研发
+        name_en: Drug Discovery
+        status: active
+      - id: clinical-care
+        name_zh: 临床诊疗
+        name_en: Clinical Care
+        status: active
+      - id: health-operations
+        name_zh: 医疗运营与支付
+        name_en: Health Operations & Payer
+        status: active
+
+  - id: finance-insurance
+    name_zh: 金融保险
+    name_en: Finance & Insurance
+    status: active
+    subindustries:
+      - id: banking-lending
+        name_zh: 银行与信贷
+        name_en: Banking & Lending
+        status: active
+      - id: insurance
+        name_zh: 保险
+        name_en: Insurance
+        status: active
+      - id: asset-management
+        name_zh: 资产管理
+        name_en: Asset Management
+        status: active
+      - id: risk-compliance
+        name_zh: 风控与合规
+        name_en: Risk & Compliance
+        status: active
+
+  - id: education
+    name_zh: 教育
+    name_en: Education
+    status: active
+    subindustries:
+      - id: k12-basic
+        name_zh: 基础教育
+        name_en: K-12 Education
+        status: active
+      - id: higher-education
+        name_zh: 高等教育
+        name_en: Higher Education
+        status: active
+      - id: vocational-training
+        name_zh: 职业与技能培训
+        name_en: Vocational & Skills Training
+        status: active
+      - id: assessment-tutoring
+        name_zh: 考试评估与辅导
+        name_en: Assessment & Tutoring
+        status: active
+
+  - id: manufacturing
+    name_zh: 制造
+    name_en: Manufacturing
+    status: active
+    subindustries:
+      - id: production-operations
+        name_zh: 生产运营
+        name_en: Production Operations
+        status: active
+      - id: quality-inspection
+        name_zh: 质量检测
+        name_en: Quality Inspection
+        status: active
+      - id: industrial-maintenance
+        name_zh: 设备维护
+        name_en: Industrial Maintenance
+        status: active
+      - id: supply-chain
+        name_zh: 供应链协同
+        name_en: Supply Chain
+        status: active
+
+  - id: software-it-services
+    name_zh: 软件与 IT 服务
+    name_en: Software & IT Services
+    status: active
+    subindustries:
+      - id: software-development
+        name_zh: 软件开发
+        name_en: Software Development
+        status: active
+      - id: cloud-infrastructure
+        name_zh: 云与基础设施
+        name_en: Cloud & Infrastructure
+        status: active
+      - id: cybersecurity
+        name_zh: 网络安全
+        name_en: Cybersecurity
+        status: active
+      - id: it-services
+        name_zh: IT 咨询与服务
+        name_en: IT Consulting & Services
+        status: active

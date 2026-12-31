@@ -5,7 +5,7 @@
 
 ## 0. 开始前
 
-- [ ] 已读 `docs/00-plan.md`、`docs/07-revolution-criteria.md` 与 `AGENTS.md`
+- [ ] 已读 `docs/00-plan.md`、`docs/01-taxonomy.md`、`docs/07-revolution-criteria.md` 与 `AGENTS.md`
 - [ ] 已确认本次改动属于哪个行业/细分（查 `data/taxonomy.yaml`）
 - [ ] 已确认内容类型：`overview | event | analysis | dataset | tool`
 - [ ] 已确认不会搬运第三方全文或未授权数据

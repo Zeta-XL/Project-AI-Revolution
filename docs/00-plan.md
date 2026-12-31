@@ -85,17 +85,19 @@ Project-AI-Revolution/
 
 ```yaml
 industries:
-  - id: healthcare
+  - id: healthcare-pharma
     name_zh: 医疗健康
-    name_en: Healthcare
+    name_en: Healthcare & Pharma
     status: active
     subindustries:
       - id: diagnostics
         name_zh: 诊断与影像
         name_en: Diagnostics & Imaging
+        status: active
       - id: drug-discovery
         name_zh: 药物研发
         name_en: Drug Discovery
+        status: active
 ```
 
 首期建议先跑通 8–12 个一级行业，再按月扩充（避免一开始摊大）：
