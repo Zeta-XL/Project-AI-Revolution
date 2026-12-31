@@ -1,0 +1,14 @@
+.gitignore
+  h_dc18810fc2cb16 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bce5152b6e6ffa916614ce25da0863dfbffa58cf8a5dd5f163aa0f3c703eb875",
+  "prompts": {},
+  "humans": {
+    "h_dc18810fc2cb16": {
+      "author": "Zeta-XL <fengzhixinlei@Foxmail.com>"
+    }
+  }
+}
