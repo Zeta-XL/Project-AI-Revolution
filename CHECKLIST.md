@@ -1,7 +1,7 @@
 # CHECKLIST — 工作流程备忘
 
 > 配套说明：[AGENTS.md](AGENTS.md)（入口与硬性规则）、[docs/00-plan.md](docs/00-plan.md)（详细规范）、[docs/02-entry-schema.md](docs/02-entry-schema.md)（字段与模板）。
-> 脚本落地后优先用 `python scripts/...` 自动校验；未落地时按本清单人工核对。
+> 脚本已提供时优先用 `python scripts/...` 自动校验；未提供或尚未落地的部分按本清单人工核对。
 
 ## 0. 开始前
 
@@ -13,7 +13,7 @@
 ## 1. 新增行业 / 细分
 
 - [ ] 在 `data/taxonomy.yaml` 增加 `id`（kebab-case）、`name_zh`、`name_en`、`status`
-- [ ] 运行 `python scripts/new_industry.py --id ... --name-zh ... --name-en ...`（脚本落地后）
+- [ ] 运行 `python scripts/new_industry.py --id ... --name-zh ... --name-en ...`
 - [ ] 生成 `industries/<industry>/_meta.yaml`、`README.md`、`README.en.md`
 - [ ] 如新增细分：同时生成 `<subindustry>/` 与 `entries/`
 - [ ] 确认未与已有 slug 冲突；改名只走 `aliases`，不改旧目录
@@ -58,7 +58,7 @@
 
 ## 6. 校验与提交
 
-- [ ] `python scripts/validate.py` 通过（无脚本时人工核对字段、双语配对、链接）
+- [ ] `python scripts/validate.py` 通过（脚本不存在时人工核对字段、双语配对、链接）
 - [ ] `python scripts/build_index.py` 更新索引（脚本落地后）
 - [ ] 站点可构建：`mkdocs build --strict` 或 `python scripts/build_site.py`
 - [ ] 未提交 `site/`、临时文件、密钥、隐私数据

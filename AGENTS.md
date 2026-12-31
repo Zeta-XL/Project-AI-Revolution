@@ -44,15 +44,15 @@ Project-AI-Revolution 持续记录 AI 给各行各业带来的变革，按「行
 
 ## 改动后自检
 
-脚本落地后运行（以实际存在的脚本为准）：
+脚本存在时运行（首次先安装依赖；尚未落地的脚本以人工核对代替）：
 
 ```bash
+python -m pip install -r requirements.txt
 python scripts/validate.py
-python scripts/build_index.py
-python scripts/build_site.py   # 或 mkdocs build --strict
+python -m unittest discover -s tests -v
 ```
 
-脚本尚未落地时，按 [CHECKLIST.md](CHECKLIST.md) 人工核对并说明未执行校验的原因。
+`build_index.py`、`build_site.py` 等后续脚本尚未落地时，按 [CHECKLIST.md](CHECKLIST.md) 人工核对并说明未执行校验的原因。
 
 ## 提交与评审
 

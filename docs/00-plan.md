@@ -176,6 +176,8 @@ sources:
 | `scripts/build_site.py` | 调用 MkDocs 构建双语站点并做严格模式检查 | ✅ |
 | `scripts/tts.py` | 可选：生成中/英音频（如果“语音”指音频朗读） | 可选阶段 |
 
+0C 已落地 `scripts/new_industry.py`、`scripts/new_entry.py`、`scripts/validate.py`、`scripts/common.py` 与 `tests/test_scripts.py`；依赖见 `requirements.txt`，命令示例见 [README.md](../README.md)。
+
 **CI（`.github/workflows/ci.yml`）**
 
 - 触发：push / pull_request。

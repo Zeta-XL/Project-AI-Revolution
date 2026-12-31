@@ -49,7 +49,20 @@ Project-AI-Revolution/
 2. 了解数据模型与字段：[docs/00-plan.md](docs/00-plan.md) 与 [docs/02-entry-schema.md](docs/02-entry-schema.md)。
 3. 收集与核实来源：[docs/06-sources.md](docs/06-sources.md)。
 4. 判断一项变化是否构成革命：[docs/07-revolution-criteria.md](docs/07-revolution-criteria.md)。
-5. 脚手架脚本落地后，使用 `scripts/new_entry.py` 等命令创建条目并运行 `scripts/validate.py` 校验。
+5. 安装依赖后使用脚手架脚本创建条目并校验：
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/new_industry.py --id robotics --name-zh 机器人 --name-en Robotics \
+  --subindustry-id industrial-robots --subindustry-name-zh 工业机器人 --subindustry-name-en "Industrial Robotics"
+python scripts/new_entry.py --industry robotics --subindustry industrial-robots \
+  --slug example-event --date 2026-12-31 --title 示例条目 --title-en "Example Entry" \
+  --summary "一句话摘要。" --summary-en "One-sentence summary." \
+  --source-title "Example Report" --source-publisher "Example Org" --source-type report \
+  --source-url https://example.com/report --source-published 2026-12-01 --source-accessed 2026-12-31
+python scripts/validate.py
+python -m unittest discover -s tests -v
+```
 
 ## 文档导航
 

@@ -134,7 +134,7 @@ AI 生成的草稿、摘要或翻译不得直接标为 `published`，必须保�
 
 `pending` 时校验脚本应给出告警而非静默放过；`machine-draft` 不得直接改为 `synced`，需经过人工复核。
 
-中英文文件存在时，以下核心元数据应一致：`id`、`date`、`updated`、`industry`、`subindustry`、`type`、`status`、`impact`、`confidence`、`stage`、`scope`、`attribution`、`revolution_dims`、`evidence_checklist`、`counterevidence`、`distribution_impact`、`evidence_notes`、`tags`、`sources`。`lang`、`title`、`summary` 与正文按语言本地化。
+中英文文件存在时，以下核心元数据应一致：`id`、`translation`、`date`、`updated`、`industry`、`subindustry`、`type`、`status`、`impact`、`confidence`、`stage`、`scope`、`attribution`、`revolution_dims`、`tags`、`sources`；`evidence_checklist` 的五个门槛 `status` 必须一致，`note` 按语言填写。`counterevidence`、`distribution_impact`、`evidence_notes` 属自由文本，要求语义一致但不要求逐字相同，由人工评审核对。`lang`、`title`、`summary` 与正文按语言本地化。
 
 ## 6. 正文结构
 
@@ -194,7 +194,7 @@ AI 生成的草稿、摘要或翻译不得直接标为 `published`，必须保�
 | `{{source_url}}` | 来源 URL |
 | `{{source_published}}` / `{{source_accessed}}` | 来源发布 / 访问日期 |
 
-## 8. 校验与完成标准（脚本落地后）
+## 8. 校验与完成标准
 
 `scripts/validate.py` 至少检查：
 
@@ -203,8 +203,8 @@ AI 生成的草稿、摘要或翻译不得直接标为 `published`，必须保�
 - `sources` 非空，子字段完整，URL 为 http(s)；
 - `evidence_checklist` 含五个固定键，状态值合法；
 - `stage: revolution` 时 `revolution_dims` 至少一项，四项硬门槛为 `supported`；
-- 中英文配对存在时核心元数据一致；英文缺失时 `translation_status` 必须为 `pending`；
+- 中英文配对存在时核心元数据一致（`evidence_checklist` 比较门槛 `status`，自由文本比较语义）；英文缺失时 `translation_status` 必须为 `pending`；
 - `translation_status: synced` 时英文文件存在；不允许多个条目共用相同 `id`（同一配对除外）；
 - 模板占位符 `{{...}}` 残留在正式条目中时报错。
 
-在校验脚本落地前，按本文件与 [CHECKLIST.md](../CHECKLIST.md) 人工核对。
+脚本尚未覆盖的检查项或脚本不存在时，按本文件与 [CHECKLIST.md](../CHECKLIST.md) 人工核对。

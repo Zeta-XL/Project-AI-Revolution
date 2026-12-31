@@ -75,13 +75,13 @@
 2. **判断层级**：先判断能否归入现有细分；只有确实无法归属时才新增细分；只有新增细分仍无法容纳时才新增行业。
 3. **修改 taxonomy**：更新 `data/taxonomy.yaml`，保持排序、缩进与字段一致。
 4. **同步文档**：需要时更新本文件第 4 节表格；变更理由写入提交说明或 PR。
-5. **创建/迁移目录**：阶段 1 后由 `scripts/new_industry.py` 创建目录；改名或废弃时，把旧 slug 放入新分类的 `aliases`，并在旧目录保留说明或重定向。
-6. **校验**：脚本落地后运行 `python scripts/validate.py`，核对 taxonomy 与目录、条目字段一致。
+5. **创建/迁移目录**：由 `scripts/new_industry.py` 创建目录；改名或废弃时，把旧 slug 放入新分类的 `aliases`，并在旧目录保留说明或重定向。
+6. **校验**：运行 `python scripts/validate.py`，核对 taxonomy 与目录、条目字段一致。
 7. **提交**：中文 commit，说明分类变更目的。
 
-## 6. 约束与校验（后续脚本）
+## 6. 约束与校验
 
-`scripts/validate.py` 落地后至少检查：
+`scripts/validate.py` 至少检查：
 
 - `data/taxonomy.yaml` 可解析，顶层结构为 `industries` 列表；
 - 行业与细分的 `id`、`name_zh`、`name_en`、`status` 完整；
@@ -90,8 +90,6 @@
 - `aliases` 不与现用 id 冲突，且不重复；
 - 目录、`_meta.yaml` 与条目 frontmatter 中的 `industry`、`subindustry` 必须能在 taxonomy 中找到且状态为 `active`；
 - `planned` / `deprecated` 分类不得新增条目。
-
-在校验脚本落地前，按本文件人工核对。
 
 ## 7. 与其他文档的关系
 
