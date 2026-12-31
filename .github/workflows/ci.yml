@@ -16,12 +16,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          # 默认按触发提交的 SHA 抓取；在 GitHub 拒绝按 SHA 抓取时会报
-          # "couldn't find remote ref <sha>"。先获取分支历史再检出，
-          # 后续步骤仍以本次工作流触发的提交为准。
-          fetch-depth: 0
+        # 仓库使用 SHA-256 对象格式；v4 会按 SHA-1 初始化导致检出失败，
+        # v6.1.0 起支持按远端对象格式初始化仓库。
+        uses: actions/checkout@v6.1.0
 
       - name: Set up Python
         uses: actions/setup-python@v5
