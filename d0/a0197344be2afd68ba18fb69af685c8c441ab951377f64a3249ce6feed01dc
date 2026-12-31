@@ -1,0 +1,26 @@
+CHECKLIST.md
+  h_dc18810fc2cb16 11-12
+README.md
+  h_dc18810fc2cb16 18,88
+data/index/industries.json
+  h_dc18810fc2cb16 288-686
+data/taxonomy.yaml
+  h_dc18810fc2cb16 113-266
+docs/00-plan.md
+  h_dc18810fc2cb16 218,220
+docs/01-taxonomy.md
+  h_dc18810fc2cb16 3,57,66-72,76-77
+tests/test_scripts.py
+  h_dc18810fc2cb16 328-330,332-335
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d0a0197344be2afd68ba18fb69af685c8c441ab951377f64a3249ce6feed01dc",
+  "prompts": {},
+  "humans": {
+    "h_dc18810fc2cb16": {
+      "author": "Zeta-XL <fengzhixinlei@Foxmail.com>"
+    }
+  }
+}
