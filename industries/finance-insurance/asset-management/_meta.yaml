@@ -1,0 +1,7 @@
+# 行业 / 细分目录元信息模板
+# 由 scripts/new_industry.py 或人工按模板填写；id 必须与 data/taxonomy.yaml 一致。
+id: "asset-management"
+name_zh: "资产管理"
+name_en: "Asset Management"
+status: "active"
+updated: "2026-12-31"

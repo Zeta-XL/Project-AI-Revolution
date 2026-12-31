@@ -169,7 +169,7 @@ sources:
 
 | 脚本 | 作用 | 首期 |
 |---|---|---|
-| `scripts/new_industry.py` | 按模板创建一个行业/细分目录（含双语 README、`_meta.yaml`、`taxonomy.yaml` 条目） | ✅ |
+| `scripts/new_industry.py` | 按模板创建一个行业/细分目录（含双语 README、`_meta.yaml`、`taxonomy.yaml` 条目），或用 `--from-taxonomy` 补齐缺失目录 | ✅ |
 | `scripts/new_entry.py` | 按日期与 slug 创建中英条目骨架并填入 frontmatter | ✅ |
 | `scripts/validate.py` | 校验 frontmatter 必填字段、双语配对、slug、日期、来源 URL、id 唯一性、taxonomy 一致性 | ✅ |
 | `scripts/build_index.py` | 生成 `data/index/industries.json`、`entries.json`、按语言搜索索引与时间线 | ✅ |
@@ -215,10 +215,10 @@ sources:
 ### 阶段 1：分类与脚手架（第 1 周）
 
 - 目标：完成 8–12 个一级行业 + 各自 2–4 个细分目录与双语 README，并补齐内部坏链校验。
-- 进展：1A 已落地（12 个一级行业、48 个细分）；1B–1D 待开始。
+- 进展：1A、1B 已落地（12 个一级行业、48 个细分及目录骨架）；1C–1D 待开始。
 - 分步：
   - ✅ **1A 分类清单定稿**：已确定 12 个一级行业与 48 个细分，更新 `data/taxonomy.yaml` 与 `docs/01-taxonomy.md`，命名与 alias 规则已复核。
-  - **1B 批量脚手架**：用 `new_industry.py` 生成全部行业与细分目录、双语 README、`_meta.yaml` 与 `entries/`，清理占位内容并确保 `validate.py` 通过。
+  - ✅ **1B 批量脚手架**：已用 `new_industry.py --from-taxonomy` 生成 12 个行业与 48 个细分目录、双语 README、`_meta.yaml` 与 `entries/`，占位符已全部替换，`validate.py` 通过。
   - **1C 内部链接校验**：在 `validate.py` 增加仓库内相对链接与目标文件存在性校验，补单元测试；外部链接可达性仍留给阶段 3 的 `check_links.py`。
   - **1D 验收与收尾**：全量运行校验、索引、站点构建与测试，并做干净克隆验证；同步 README、CHECKLIST 与本计划进度，提交后确认 CI 通过。
 - 完成 8–12 个一级行业 + 各自 2–4 个细分目录与双语 README。

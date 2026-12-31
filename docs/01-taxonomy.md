@@ -82,7 +82,7 @@
 2. **判断层级**：先判断能否归入现有细分；只有确实无法归属时才新增细分；只有新增细分仍无法容纳时才新增行业。
 3. **修改 taxonomy**：更新 `data/taxonomy.yaml`，保持排序、缩进与字段一致。
 4. **同步文档**：需要时更新本文件第 4 节表格；变更理由写入提交说明或 PR。
-5. **创建/迁移目录**：由 `scripts/new_industry.py` 创建目录；改名或废弃时，把旧 slug 放入新分类的 `aliases`，并在旧目录保留说明或重定向。
+5. **创建/迁移目录**：由 `scripts/new_industry.py` 创建目录；分类表中已有条目但目录缺失时，可用 `python scripts/new_industry.py --from-taxonomy` 批量补齐。改名或废弃时，把旧 slug 放入新分类的 `aliases`，并在旧目录保留说明或重定向。
 6. **校验**：运行 `python scripts/validate.py`，核对 taxonomy 与目录、条目字段一致。
 7. **提交**：中文 commit，说明分类变更目的。
 

@@ -1,0 +1,7 @@
+# 行业 / 细分目录元信息模板
+# 由 scripts/new_industry.py 或人工按模板填写；id 必须与 data/taxonomy.yaml 一致。
+id: "agri-food-supply-chain"
+name_zh: "农产品供应链"
+name_en: "Agri-Food Supply Chain"
+status: "active"
+updated: "2026-12-31"

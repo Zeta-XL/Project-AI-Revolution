@@ -109,6 +109,62 @@ class ScriptTestCase(unittest.TestCase):
 
 
 class TestScaffoldAndEntry(ScriptTestCase):
+    def test_scaffold_all_from_existing_taxonomy(self) -> None:
+        taxonomy_path = self.root / "data" / "taxonomy.yaml"
+        taxonomy_before = taxonomy_path.read_text(encoding="utf-8")
+        taxonomy = yaml.safe_load(taxonomy_before)
+        expected_industries = 0
+        expected_subindustries = 0
+
+        result = self.run_script("new_industry.py", "--from-taxonomy")
+        self.assertEqual(taxonomy_path.read_text(encoding="utf-8"), taxonomy_before)
+
+        for industry in taxonomy["industries"]:
+            if industry.get("status") != "active":
+                continue
+            expected_industries += 1
+            industry_dir = self.root / "industries" / industry["id"]
+            for name in ("_meta.yaml", "README.md", "README.en.md"):
+                text = (industry_dir / name).read_text(encoding="utf-8")
+                self.assertNotIn("{{", text)
+            for sub in industry["subindustries"]:
+                if sub.get("status") != "active":
+                    continue
+                expected_subindustries += 1
+                sub_dir = industry_dir / sub["id"]
+                self.assertTrue((sub_dir / "entries").is_dir())
+                for name in ("_meta.yaml", "README.md", "README.en.md"):
+                    text = (sub_dir / name).read_text(encoding="utf-8")
+                    self.assertNotIn("{{", text)
+
+        self.assertIn(
+            f"新建行业 {expected_industries}、细分 {expected_subindustries}",
+            result.stdout,
+        )
+
+        readme = self.root / "industries" / "manufacturing" / "README.md"
+        readme.write_text(
+            readme.read_text(encoding="utf-8") + "\n本地修改\n",
+            encoding="utf-8",
+        )
+        result = self.run_script("new_industry.py", "--from-taxonomy")
+        self.assertIn(
+            f"跳过已存在行业 {expected_industries}、细分 {expected_subindustries}",
+            result.stdout,
+        )
+        self.assertIn("本地修改", readme.read_text(encoding="utf-8"))
+
+    def test_from_taxonomy_rejects_extra_arguments(self) -> None:
+        result = self.run_script(
+            "new_industry.py",
+            "--from-taxonomy",
+            "--id",
+            "extra",
+            expect=1,
+        )
+        self.assertIn("--from-taxonomy 不能与以下参数同时使用", result.stderr)
+        self.assertFalse((self.root / "industries").exists())
+
     def test_full_workflow(self) -> None:
         self.create_robotics()
         self.add_service_robots()

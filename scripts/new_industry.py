@@ -192,6 +192,83 @@ def _ensure_parent_directory(
     return industry_dir
 
 
+def _scaffold_from_taxonomy(
+    root: Path,
+    templates: dict[str, str],
+    taxonomy: dict[str, Any],
+    updated: str,
+) -> tuple[int, int, int, int]:
+    industries = taxonomy.get("industries")
+    if not isinstance(industries, list):
+        raise ValueError("data/taxonomy.yaml 顶层必须包含 industries 列表")
+
+    created_industries = 0
+    created_subindustries = 0
+    skipped_industries = 0
+    skipped_subindustries = 0
+    industries_root = root / "industries"
+    industries_root.mkdir(parents=True, exist_ok=True)
+
+    for industry in industries:
+        if not isinstance(industry, dict) or industry.get("status") != "active":
+            continue
+        industry_id = industry.get("id")
+        name_zh = industry.get("name_zh")
+        name_en = industry.get("name_en")
+        if not is_valid_slug(industry_id):
+            raise ValueError(f"行业 id 不是合法 kebab-case：{industry_id!r}")
+        if not is_nonempty_str(name_zh) or not is_nonempty_str(name_en):
+            raise ValueError(f"行业 {industry_id} 缺少中文或英文名称")
+
+        industry_dir = industries_root / industry_id
+        if industry_dir.exists():
+            if not industry_dir.is_dir():
+                raise ValueError(f"行业路径不是目录：{industry_dir}")
+            skipped_industries += 1
+        else:
+            rendered = _render_industry(
+                templates, industry_id, name_zh, name_en, updated
+            )
+            industry_dir.mkdir()
+            _write_industry_files(industry_dir, rendered)
+            created_industries += 1
+
+        subs = industry.get("subindustries")
+        if not isinstance(subs, list):
+            raise ValueError(f"行业 {industry_id} 的 subindustries 必须是列表")
+        for sub in subs:
+            if not isinstance(sub, dict) or sub.get("status") != "active":
+                continue
+            sub_id = sub.get("id")
+            sub_name_zh = sub.get("name_zh")
+            sub_name_en = sub.get("name_en")
+            if not is_valid_slug(sub_id):
+                raise ValueError(f"细分 id 不是合法 kebab-case：{sub_id!r}")
+            if not is_nonempty_str(sub_name_zh) or not is_nonempty_str(sub_name_en):
+                raise ValueError(f"细分 {industry_id}/{sub_id} 缺少中文或英文名称")
+
+            sub_dir = industry_dir / sub_id
+            if sub_dir.exists():
+                if not sub_dir.is_dir():
+                    raise ValueError(f"细分路径不是目录：{sub_dir}")
+                skipped_subindustries += 1
+                continue
+            rendered = _render_industry(
+                templates, sub_id, sub_name_zh, sub_name_en, updated
+            )
+            sub_dir.mkdir()
+            _write_industry_files(sub_dir, rendered)
+            (sub_dir / "entries").mkdir()
+            created_subindustries += 1
+
+    return (
+        created_industries,
+        created_subindustries,
+        skipped_industries,
+        skipped_subindustries,
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="创建行业/细分目录（同步 data/taxonomy.yaml）并生成双语 README 与 _meta.yaml。"
@@ -201,9 +278,14 @@ def main(argv: list[str] | None = None) -> int:
         "--parent",
         help="已有行业 id；给出时在它下面新增细分（此时 --id 为细分 id）",
     )
-    parser.add_argument("--id", required=True, help="新行业 id，或 --parent 下的细分 id")
-    parser.add_argument("--name-zh", required=True, help="中文名称")
-    parser.add_argument("--name-en", required=True, help="英文名称")
+    parser.add_argument(
+        "--from-taxonomy",
+        action="store_true",
+        help="按现有 taxonomy 批量创建所有缺失的 active 行业/细分目录，不修改分类表",
+    )
+    parser.add_argument("--id", help="新行业 id，或 --parent 下的细分 id")
+    parser.add_argument("--name-zh", help="中文名称")
+    parser.add_argument("--name-en", help="英文名称")
     parser.add_argument("--subindustry-id", help="新行业时的首个细分 id")
     parser.add_argument("--subindustry-name-zh", help="新行业时首个细分的中文名称")
     parser.add_argument("--subindustry-name-en", help="新行业时首个细分的英文名称")
@@ -215,6 +297,35 @@ def main(argv: list[str] | None = None) -> int:
         templates = _read_templates(root)
         updated = date.today().isoformat()
 
+        if args.from_taxonomy:
+            conflicting = [
+                flag
+                for flag, value in (
+                    ("--id", args.id),
+                    ("--name-zh", args.name_zh),
+                    ("--name-en", args.name_en),
+                    ("--parent", args.parent),
+                    ("--subindustry-id", args.subindustry_id),
+                    ("--subindustry-name-zh", args.subindustry_name_zh),
+                    ("--subindustry-name-en", args.subindustry_name_en),
+                )
+                if value is not None
+            ]
+            if conflicting:
+                raise ValueError(
+                    "--from-taxonomy 不能与以下参数同时使用："
+                    + ", ".join(conflicting)
+                )
+            counts = _scaffold_from_taxonomy(root, templates, taxonomy, updated)
+            print(
+                "已按 taxonomy 补齐目录："
+                f"新建行业 {counts[0]}、细分 {counts[1]}；"
+                f"跳过已存在行业 {counts[2]}、细分 {counts[3]}"
+            )
+            return 0
+
+        if not is_nonempty_str(args.id):
+            raise ValueError("缺少 --id（批量模式请使用 --from-taxonomy）")
         if not is_nonempty_str(args.name_zh) or not is_nonempty_str(args.name_en):
             raise ValueError("--name-zh 与 --name-en 不能为空")
         if not is_valid_slug(args.id):

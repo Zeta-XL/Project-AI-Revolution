@@ -10,7 +10,7 @@
 - [x] **阶段 0（地基）已完成**：0A 分类表、0B 字段规范与模板、0C 最小脚本、0D 索引与站点骨架、0E CI 与贡献流程均已落地；真实 CI 已通过。
 - [ ] **阶段 1（分类与脚手架）进行中**（目标 12 个一级行业）：
   - [x] 1A 分类清单定稿
-  - [ ] 1B 目录与双语 README 脚手架
+  - [x] 1B 目录与双语 README 脚手架
   - [ ] 1C 内部链接校验
   - [ ] 1D 验收与文档收尾
 
@@ -25,6 +25,7 @@
 
 - [ ] 在 `data/taxonomy.yaml` 增加 `id`（kebab-case）、`name_zh`、`name_en`、`status`
 - [ ] 运行 `python scripts/new_industry.py --id ... --name-zh ... --name-en ...`
+- [ ] 分类表中已有行业/细分时，可用 `python scripts/new_industry.py --from-taxonomy` 补齐缺失目录（不修改 taxonomy）
 - [ ] 生成 `industries/<industry>/_meta.yaml`、`README.md`、`README.en.md`
 - [ ] 如新增细分：同时生成 `<subindustry>/` 与 `entries/`
 - [ ] 确认未与已有 slug 冲突；改名只走 `aliases`，不改旧目录

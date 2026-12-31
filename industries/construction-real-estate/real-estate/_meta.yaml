@@ -1,0 +1,7 @@
+# 行业 / 细分目录元信息模板
+# 由 scripts/new_industry.py 或人工按模板填写；id 必须与 data/taxonomy.yaml 一致。
+id: "real-estate"
+name_zh: "房地产交易与开发"
+name_en: "Real Estate"
+status: "active"
+updated: "2026-12-31"

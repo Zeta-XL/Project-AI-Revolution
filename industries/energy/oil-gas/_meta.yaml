@@ -1,0 +1,7 @@
+# 行业 / 细分目录元信息模板
+# 由 scripts/new_industry.py 或人工按模板填写；id 必须与 data/taxonomy.yaml 一致。
+id: "oil-gas"
+name_zh: "石油与天然气"
+name_en: "Oil & Gas"
+status: "active"
+updated: "2026-12-31"

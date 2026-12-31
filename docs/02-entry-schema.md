@@ -176,6 +176,8 @@ AI 生成的草稿、摘要或翻译不得直接标为 `published`，必须保�
 
 条目模板中的默认值（`draft`、`pending`、`signal`、`subsector`、`unclear`、`impact: 3`、`confidence: low` 等）只是待判断的初始占位，不是对事实、影响力、结果方向或革命阶段的结论。
 
+行业/细分目录可由 `python scripts/new_industry.py --from-taxonomy` 按现有 `data/taxonomy.yaml` 批量补齐；该模式只创建缺失目录，不修改分类表，也不覆盖已有目录内容。
+
 行业模板占位符：
 
 | 占位符 | 含义 |
