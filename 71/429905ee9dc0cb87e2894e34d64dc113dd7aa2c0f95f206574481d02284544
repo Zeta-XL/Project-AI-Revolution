@@ -1,0 +1,40 @@
+AGENTS.md
+  h_dc18810fc2cb16 17,36
+CHECKLIST.md
+  h_dc18810fc2cb16 26,52,55-57
+README.md
+  h_dc18810fc2cb16 13,80,101
+docs/00-plan.md
+  h_dc18810fc2cb16 132,142,161
+docs/02-entry-schema.md
+  h_dc18810fc2cb16 3,36,41,44,46,58-59,61,83,93-94,144,164,177,211,215
+docs/07-revolution-criteria.md
+  h_dc18810fc2cb16 3,21-23,35-46,62-63,100,123,128,136,153,173,177,179,190-200,209,214,217,231-235,242
+scripts/build_index.py
+  h_dc18810fc2cb16 80,94-97,196-199,201-203,216,321
+scripts/build_site.py
+  h_dc18810fc2cb16 34-50,66-68,91-93,171-173,184-189,191-192,197-245,333,362-363,368-369
+scripts/common.py
+  h_dc18810fc2cb16 42,81,86,108,113
+scripts/new_entry.py
+  h_dc18810fc2cb16 21,61,86
+scripts/validate.py
+  h_dc18810fc2cb16 30,63,453-454,503-508
+templates/entry/entry.en.md
+  h_dc18810fc2cb16 18,26,28
+templates/entry/entry.md
+  h_dc18810fc2cb16 18,26,28
+tests/test_scripts.py
+  h_dc18810fc2cb16 143-144,266-300,382-383,393-402
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "71429905ee9dc0cb87e2894e34d64dc113dd7aa2c0f95f206574481d02284544",
+  "prompts": {},
+  "humans": {
+    "h_dc18810fc2cb16": {
+      "author": "Zeta-XL <fengzhixinlei@Foxmail.com>"
+    }
+  }
+}
