@@ -44,7 +44,7 @@ python -m unittest discover -s tests -v
 
 - `data/index/` 由 `build_index.py` 生成并提交；提交前检查 `git status --short -- data/index`，确保索引与内容一致。
 - `build_site.py` 使用 `.site-src/` 与 `site/` 作为构建目录，二者均不提交；本地预览草稿可加 `--include-drafts`，提交前仍以默认构建为准。
-- 尚未实现的脚本（如链接检查）按 [CHECKLIST.md](../CHECKLIST.md) 人工核对，并在 PR 中说明。
+- 外部链接可达性检查（`check_links.py`，尚未落地）按 [CHECKLIST.md](../CHECKLIST.md) 人工核对，并在 PR 中说明。
 
 ## 4. 提交与 PR 约定
 

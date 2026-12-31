@@ -354,6 +354,35 @@ class TestValidationFailures(ScriptTestCase):
         result = self.run_script("validate.py", expect=1)
         self.assertIn("negative_impacts 必须是非空字符串", result.stdout)
 
+    def test_broken_internal_link_is_rejected(self) -> None:
+        (self.root / "README.md").write_text(
+            "# 项目\n\n[缺失文档](docs/missing.md)\n",
+            encoding="utf-8",
+        )
+        result = self.run_script("validate.py", expect=1)
+        self.assertIn("内部链接目标不存在", result.stdout)
+        self.assertIn("docs/missing.md", result.stdout)
+        self.assertIn("README.md", result.stdout)
+
+    def test_internal_links_ignore_external_anchors_and_code_blocks(self) -> None:
+        docs_dir = self.root / "docs"
+        docs_dir.mkdir()
+        (docs_dir / "guide.md").write_text("# 指南\n", encoding="utf-8")
+        (self.root / "README.md").write_text(
+            "# 项目\n\n"
+            "[指南](docs/guide.md#section)\n"
+            "[参考链接][guide]\n"
+            "[外部链接](https://example.com/docs)\n"
+            "[页内锚点](#项目)\n\n"
+            "[guide]: docs/guide.md\n\n"
+            "```md\n"
+            "[代码块中的坏链接](missing.md)\n"
+            "```\n",
+            encoding="utf-8",
+        )
+        result = self.run_script("validate.py")
+        self.assertIn("校验通过", result.stdout)
+
 
 class TestIndexAndSite(ScriptTestCase):
     def setUp(self) -> None:

@@ -11,7 +11,7 @@
 - [ ] **阶段 1（分类与脚手架）进行中**（目标 12 个一级行业）：
   - [x] 1A 分类清单定稿
   - [x] 1B 目录与双语 README 脚手架
-  - [ ] 1C 内部链接校验
+  - [x] 1C 内部链接校验
   - [ ] 1D 验收与文档收尾
 
 ## 0. 开始前
@@ -73,7 +73,7 @@
 
 ## 6. 校验与提交
 
-- [ ] `python scripts/validate.py` 通过（脚本尚未覆盖的项人工核对字段、双语配对、链接）
+- [ ] `python scripts/validate.py` 通过（内部相对链接已校验；外链可达性尚需人工核对）
 - [ ] `python scripts/build_index.py` 更新 `data/index/` 并提交生成结果
 - [ ] `python scripts/build_site.py` 严格构建双语站点（默认只含 `published`；本地预览可加 `--include-drafts`）
 - [ ] `python -m unittest discover -s tests -v` 通过

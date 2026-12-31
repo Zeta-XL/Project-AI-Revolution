@@ -5,8 +5,10 @@
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote, urlsplit
 
 from common import (
     ATTRIBUTIONS,
@@ -64,6 +66,20 @@ PAIR_FREE_TEXT_FIELDS = (
     "evidence_notes",
 )
 
+LINK_EXCLUDED_DIRS = {
+    ".git",
+    ".venv",
+    "__pycache__",
+    "node_modules",
+    "site",
+    ".site-src",
+    "tmp",
+}
+LINK_TARGET_RE = re.compile(r"\]\(((?:[^()\n]|\([^()\n]*\))+)\)")
+REFERENCE_DEF_RE = re.compile(r"^\s{0,3}(?:>\s*)*\[[^\]\n]+\]:\s*(.+?)\s*$")
+FENCED_CODE_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
+INLINE_CODE_RE = re.compile(r"`[^`]*`")
+
 
 def _checklist_statuses(meta: dict[str, Any]) -> dict[str, Any] | None:
     checklist = meta.get("evidence_checklist")
@@ -116,6 +132,84 @@ class Validator:
                 self.error(
                     f"条目 id 重复：{entry_id}（{', '.join(sorted(locations))}）"
                 )
+        self.validate_links()
+
+    # ------------------------------------------------------------------- links
+    @staticmethod
+    def _link_destination(raw: str) -> str:
+        destination = raw.strip()
+        if destination.startswith("<"):
+            end = destination.find(">")
+            if end != -1:
+                return destination[1:end].strip()
+        if not destination:
+            return ""
+        return destination.split(None, 1)[0]
+
+    def validate_link_target(
+        self, source: Path, line_number: int, raw_destination: str
+    ) -> None:
+        destination = self._link_destination(raw_destination)
+        if not destination or destination.startswith("#") or destination.startswith("//"):
+            return
+        parsed = urlsplit(destination)
+        if parsed.scheme or parsed.netloc:
+            return
+        target_path = unquote(parsed.path)
+        if not target_path:
+            return
+
+        root = self.root.resolve()
+        if target_path.startswith("/"):
+            target = (root / target_path.lstrip("/")).resolve()
+        else:
+            target = (source.parent / target_path).resolve()
+        try:
+            target.relative_to(root)
+        except ValueError:
+            self.error_at(
+                source,
+                f"第 {line_number} 行：内部链接目标超出仓库：{destination}",
+            )
+            return
+        if not target.exists():
+            self.error_at(
+                source,
+                f"第 {line_number} 行：内部链接目标不存在：{target_path}",
+            )
+
+    def validate_links(self) -> None:
+        for path in sorted(self.root.rglob("*.md")):
+            relative = path.relative_to(self.root)
+            if any(part in LINK_EXCLUDED_DIRS for part in relative.parts):
+                continue
+            try:
+                text = path.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError) as exc:
+                self.error_at(path, f"无法读取 Markdown：{exc}")
+                continue
+
+            in_fence = False
+            fence_char = ""
+            for line_number, line in enumerate(text.splitlines(), 1):
+                fence = FENCED_CODE_RE.match(line)
+                if fence:
+                    marker = fence.group(1)
+                    if not in_fence:
+                        in_fence = True
+                        fence_char = marker[0]
+                    elif marker[0] == fence_char:
+                        in_fence = False
+                    continue
+                if in_fence:
+                    continue
+
+                visible = INLINE_CODE_RE.sub("", line)
+                for match in LINK_TARGET_RE.finditer(visible):
+                    self.validate_link_target(path, line_number, match.group(1))
+                reference = REFERENCE_DEF_RE.match(visible)
+                if reference:
+                    self.validate_link_target(path, line_number, reference.group(1))
 
     # ------------------------------------------------------------------ taxonomy
     def _collect_aliases(

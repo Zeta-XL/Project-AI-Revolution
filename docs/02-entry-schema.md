@@ -217,6 +217,7 @@ AI 生成的草稿、摘要或翻译不得直接标为 `published`，必须保�
 - 负面案例与正面案例适用同一四项硬门槛和来源要求；
 - 中英文配对存在时核心元数据一致（`evidence_checklist` 比较门槛 `status`，自由文本比较语义）；英文缺失时 `translation_status` 必须为 `pending`；
 - `translation_status: synced` 时英文文件存在；不允许多个条目共用相同 `id`（同一配对除外）；
+- 仓库内 Markdown 的相对链接、图片与引用式链接定义目标存在，且不得跳出仓库；外部 URL、页内锚点、行内代码与代码块跳过；外链可达性由后续 `check_links.py` 负责；
 - 模板占位符 `{{...}}` 残留在正式条目中时报错。
 
 脚本尚未覆盖的检查项或脚本不存在时，按本文件与 [CHECKLIST.md](../CHECKLIST.md) 人工核对。
